@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattela Coffee House · Ri3aya, Slemani</title>
+<meta name="description" content="Lattela Coffee House in Ri3aya, Slemani. Coffee, frappés, smoothies and fresh bites. Open daily 7:30 to 23:00 with free parking and delivery.">
+<meta name="theme-color" content="#5f7434">
+<link rel="icon" href="logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Lora:ital,wght@0,400..700;1,400..700&family=Inter+Tight:wght@300..700&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --walnut:#8a5734; --walnut-d:#6b4126; --sage:#d9c58a; --green:#5f7434; --green-d:#3c4a20; --olive:#6f8540; --gold:#d8b46a;
+  --cream:#f7efe4; --paper:#fffaf3; --blush:#efe2d2;
+  --espresso:#24150d; --ink:#2a1810;
+  --on-dark:#fbf3ea; --muted-dark:rgba(251,243,234,.72); --muted-ink:rgba(42,24,16,.64);
+  --display:'Fraunces',Georgia,serif; --body:'Lora',Georgia,serif; --ui:'Inter Tight',system-ui,sans-serif;
+  --ease:cubic-bezier(.7,0,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
+  --gut:clamp(16px,4.5vw,72px); --r:24px; --sec:clamp(88px,11vw,160px);
+}
+[dir="rtl"]{--display:'Vazirmatn',Tahoma,sans-serif; --body:'Vazirmatn',Tahoma,sans-serif; --ui:'Vazirmatn',Tahoma,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--walnut);color:var(--on-dark);font-family:var(--body);font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.is-loading{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+::selection{background:var(--green-d);color:var(--cream)}
+:focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:8px}
+.wrap{width:min(1280px,100% - 2*var(--gut));margin-inline:auto}
+[dir="rtl"] em{font-style:normal}
+[dir="rtl"] .flip{transform:scaleX(-1)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:95;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(3%,3%)}}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--green);display:none;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--ease) .1s}
+.js .loader{display:grid}
+.is-loaded .loader{clip-path:inset(0 0 100% 0)}
+.loader-in{display:flex;flex-direction:column;align-items:center;gap:14px}
+.loader-logo{width:min(260px,60vw);height:auto;animation:logoIn 1.2s var(--ease-out) both}
+@keyframes logoIn{from{opacity:0;transform:translateY(30px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.loader-word{font-family:'Inter Tight',sans-serif;font-weight:300;font-size:clamp(56px,10vw,120px);line-height:1;overflow:hidden;padding:0 .1em .08em;display:flex;align-items:center}
+.loader-word>*{display:inline-block;transform:translateY(110%);animation:rise .9s var(--ease-out) forwards;animation-delay:calc(var(--i)*60ms + .1s)}
+.loader-word svg{width:.6em;height:.72em;fill:var(--sage);margin:0 .02em}
+.loader-sub{font-family:'Vazirmatn',sans-serif;font-size:20px;font-weight:600;color:var(--gold);opacity:0;animation:fade .6s .6s forwards}
+.loader-bar{position:absolute;left:50%;bottom:48px;width:160px;height:4px;margin-left:-80px;border-radius:4px;background:rgba(36,21,13,.25);overflow:hidden}
+.loader-bar i{position:absolute;inset:0;background:var(--sage);transform-origin:left;transform:scaleX(0)}
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:.85}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px var(--gut);transition:transform .7s var(--ease),background .4s,padding .4s,box-shadow .4s}
+.js .nav{transform:translateY(-120%)}
+.js .is-loaded .nav{transform:none;transition-delay:.9s,0s,0s,0s}
+.js .is-loaded .nav.hide{transform:translateY(-120%);transition-delay:0s}
+.nav.scrolled{background:rgba(60,74,32,.92);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);padding-block:12px;box-shadow:0 10px 40px -20px rgba(36,21,13,.6)}
+.brand{display:flex;align-items:center;gap:12px;line-height:1}
+.brand img{height:48px;width:auto}
+.brand.has-img .wordmark{display:none}
+.wordmark{display:inline-flex;flex-direction:column;align-items:center;font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px;line-height:1;color:var(--on-dark);direction:ltr}
+.wordmark b{font-weight:300;display:inline-flex;align-items:center}
+.wordmark b svg{width:.6em;height:.72em;margin:0 .02em;fill:var(--sage)}
+.wordmark small{font-size:10px;letter-spacing:.32em;opacity:.8;margin-top:4px}
+.nav-links{display:flex;gap:clamp(18px,2.4vw,36px);font-family:var(--ui);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+[dir="rtl"] .nav-links{letter-spacing:0;font-size:15px}
+.nav-links a{position:relative;padding:6px 0}
+.nav-links a::after{content:'';position:absolute;left:50%;bottom:-4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--sage);transform:scale(0);transition:transform .4s var(--ease-out)}
+.nav-links a:hover::after{transform:scale(1)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(36,21,13,.22)}
+.lang button{padding:8px 13px;border-radius:99px;font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:600;line-height:1;color:var(--on-dark);transition:background .35s}
+.lang button[data-lang="ku"],.lang button[data-lang="ar"]{font-family:'Vazirmatn',sans-serif}
+.lang button[aria-pressed="true"]{background:var(--walnut)}
+.menu-pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;background:var(--cream);color:var(--ink);font-family:var(--ui);font-size:13px;font-weight:700;transition:background .35s,transform .4s var(--ease-out)}
+.menu-pill:hover{background:var(--sage);transform:translateY(-2px)}
+.menu-pill svg{width:12px;height:12px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;background:rgba(36,21,13,.22);position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--on-dark);transition:transform .45s var(--ease),top .45s var(--ease)}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:25px}
+.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){top:21px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:55;background:var(--espresso);padding:120px var(--gut) var(--gut);display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease);visibility:hidden}
+.menu-open .mobile-menu{clip-path:inset(0 0 0 0);visibility:visible}
+.mobile-menu nav{display:flex;flex-direction:column;gap:4px}
+.mobile-menu nav a{font-family:var(--display);font-size:clamp(38px,10vw,60px);line-height:1.25}
+.mobile-menu p{color:var(--muted-dark);font-family:var(--ui);font-size:14px}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 30px;border-radius:99px;font-family:var(--ui);font-size:15px;font-weight:600;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),transform .5s var(--ease-out);white-space:nowrap}
+.btn::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease)}
+.btn:hover{transform:translateY(-3px)}
+.btn:hover::before{transform:none}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-green{background:var(--green-d);color:var(--cream);box-shadow:0 18px 40px -18px rgba(36,21,13,.8)}
+.btn-green::before{background:var(--green)}
+.btn-cream{background:var(--cream);color:var(--ink)}
+.btn-cream::before{background:var(--sage)}
+.btn-ghost{background:rgba(251,243,234,.14);color:var(--on-dark)}
+.btn-ghost::before{background:var(--cream)}
+.btn-ghost:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(110% 90% at 15% 10%,#869c50 0%,#647a37 45%,#3f4d22 100%);display:flex;flex-direction:column;justify-content:center;padding:130px 0 36px}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 50% at 75% 55%,rgba(255,220,190,.16),transparent 70%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,4vw,64px)}
+.hero-kicker{font-family:var(--ui);font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--sage);margin-bottom:22px}
+[dir="rtl"] .hero-kicker{letter-spacing:0;font-size:16px}
+.hero-title{font-family:var(--display);font-weight:400;font-size:clamp(46px,6vw,92px);line-height:1.02;letter-spacing:-.025em}
+[dir="rtl"] .hero-title{letter-spacing:0;line-height:1.35;font-weight:600}
+.hero-title .ln{display:block;overflow:hidden;padding:.04em .3em .12em 0}
+[dir="rtl"] .hero-title .ln{padding:.04em 0 .12em .3em}
+.hero-title .ln>span{display:inline-block}
+.hero-title .ln:last-child{margin-inline-start:-.22em;padding-inline-start:.22em}
+.hero-title .hl{display:inline-block;background:linear-gradient(135deg,#8a5734,#5c3820);color:var(--cream);font-weight:700;padding:.02em .22em .1em;margin-inline-start:-.22em}
+[dir="rtl"] .hero-title .hl{font-weight:800}
+.js .hero-title .ln>span{transform:translateY(115%);transition:transform 1.2s var(--ease-out);transition-delay:var(--d)}
+.js .is-loaded .hero-title .ln>span{transform:none}
+.hero-p{max-width:440px;margin-top:26px;font-size:clamp(16px,1.3vw,19px);color:var(--muted-dark)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.fade-up{transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out);transition-delay:var(--d,1s)}
+.js .fade-up{opacity:0;transform:translateY(28px)}
+.js .is-loaded .fade-up{opacity:1;transform:none}
+
+/* stage */
+.stage{position:relative;width:100%;aspect-ratio:1/1;max-width:640px;justify-self:end}
+.stage>*{position:absolute}
+.splash{left:10%;top:-4%;width:80%;opacity:.55;filter:drop-shadow(0 20px 30px rgba(36,21,13,.35));transform-origin:50% 100%;animation:splash 6s ease-in-out infinite}
+@keyframes splash{0%,100%{transform:scaleY(1) skewX(0)}50%{transform:scaleY(1.04) skewX(-1.5deg)}}
+.cut{filter:drop-shadow(0 34px 30px rgba(20,12,4,.45)) drop-shadow(0 6px 8px rgba(20,12,4,.25))}
+.cut img{width:100%;height:auto;display:block}
+.c1{left:4%;top:26%;width:47%;z-index:2;animation:float1 7s ease-in-out infinite}
+.c2{left:50%;top:4%;width:29%;z-index:1;animation:float2 8s ease-in-out infinite}
+.c3{right:-2%;top:58%;width:31%;z-index:3;animation:float3 9s ease-in-out infinite}
+@keyframes float3{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(1deg) translateY(-12px)}}
+@keyframes float1{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-18px)}}
+@keyframes float2{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(11deg) translateY(-14px)}}
+.sphere{border-radius:50%}
+.s1{left:-1%;top:70%;width:13%;z-index:3;aspect-ratio:1;background:radial-gradient(circle at 32% 30%,#f6d0a8 0%,#d89a62 38%,#8d5129 100%);box-shadow:0 20px 40px -14px rgba(36,21,13,.55);animation:bob 6s ease-in-out infinite}
+.s2{right:8%;top:30%;width:13%;z-index:0;aspect-ratio:1;background:radial-gradient(circle at 34% 30%,#a7613a 0%,#6a3518 45%,#2a1208 100%);box-shadow:0 24px 50px -16px rgba(36,21,13,.7);animation:bob 7.5s ease-in-out -2s infinite}
+.ring{left:30%;top:2%;width:16%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 200deg,#1c0f09,#4a2a1a,#2a1810,#5c3522,#1c0f09);-webkit-mask:radial-gradient(circle,transparent 46%,#000 47%);mask:radial-gradient(circle,transparent 46%,#000 47%);filter:drop-shadow(0 20px 26px rgba(36,21,13,.5));animation:ring 9s ease-in-out infinite}
+@keyframes ring{0%,100%{transform:rotateX(55deg) rotateZ(-20deg) translateY(0)}50%{transform:rotateX(50deg) rotateZ(-8deg) translateY(-14px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.bean{width:7%;animation:spinb 10s ease-in-out infinite}
+.bean svg{width:100%;height:auto;display:block}
+.b1{left:28%;top:12%;--rot:-30deg}
+.b2{left:12%;top:74%;width:8%;--rot:20deg;animation-duration:12s}
+.b3{right:8%;top:3%;width:9%;filter:blur(5px);--rot:40deg;opacity:.8}
+.b4{right:12%;top:84%;width:5%;filter:blur(3px);--rot:-60deg}
+.b5{left:56%;top:88%;width:5%;--rot:70deg;animation-duration:14s}
+@keyframes spinb{0%,100%{transform:rotate(var(--rot)) translateY(0)}50%{transform:rotate(calc(var(--rot) + 25deg)) translateY(-14px)}}
+.shadow{left:22%;bottom:2%;width:56%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(36,21,13,.45),transparent);filter:blur(6px);animation:shadowp 7s ease-in-out infinite}
+@keyframes shadowp{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.88);opacity:.75}}
+.js .stage .reveal-in{opacity:0;transition:opacity 1.2s var(--ease-out);transition-delay:calc(1s + var(--sd,0s))}
+.js .is-loaded .stage .reveal-in{opacity:1}
+.pick{left:6%;right:auto;bottom:2%;z-index:4;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;border-radius:99px;background:rgba(255,250,243,.95);color:var(--ink);box-shadow:0 20px 40px -18px rgba(36,21,13,.6);font-family:var(--ui);font-size:14px;font-weight:600;line-height:1.25}
+[dir="rtl"] .pick{padding:10px 10px 10px 20px}
+.pick i{width:40px;height:40px;border-radius:50%;background:var(--walnut);display:grid;place-items:center;flex:none}
+.pick i svg{width:18px;height:18px;fill:var(--cream)}
+.pick small{display:block;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-ink)}
+[dir="rtl"] .pick small{letter-spacing:0;font-size:12px}
+.pick b{display:block;font-weight:700;transition:opacity .3s}
+.pick b.swap{opacity:0}
+.hero-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(24px,3.5vw,44px)}
+.hero-info{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--ui);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+[dir="rtl"] .hero-info{letter-spacing:0;font-size:15px}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status i{width:9px;height:9px;border-radius:50%;background:rgba(36,21,13,.5)}
+.status.open i{background:#5fd07a;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,208,122,.7)}70%{box-shadow:0 0 0 10px rgba(95,208,122,0)}100%{box-shadow:0 0 0 0 rgba(95,208,122,0)}}
+.dots{display:flex;gap:10px}
+.dots button{width:12px;height:12px;border-radius:50%;background:rgba(36,21,13,.3);transition:background .4s,transform .4s}
+.dots button[aria-current="true"]{background:var(--cream);transform:scale(1.2)}
+
+/* marquee (thin) */
+.marquee{position:relative;z-index:1;overflow:hidden;background:var(--espresso);color:var(--cream);padding:16px 0 60px}
+.marquee-track{display:flex;align-items:center;width:max-content;direction:ltr;animation:marq 32s linear infinite}
+.marquee-track>*{flex:none}
+.marquee-track span{font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding-inline:26px;white-space:nowrap;unicode-bidi:plaintext}
+[dir="rtl"] .marquee-track span{letter-spacing:0;font-size:16px}
+.marquee-track i{width:16px;height:19px;flex:none}
+.marquee-track i svg{width:100%;height:100%;fill:var(--sage)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* shared */
+.section{padding:var(--sec) 0}
+.light{background:var(--cream);color:var(--ink)}
+.dark{background:var(--espresso);color:var(--on-dark)}
+.tan{background:var(--walnut);color:var(--on-dark)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--ui);font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin-bottom:20px;color:var(--green)}
+.kicker::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+[dir="rtl"] .kicker{letter-spacing:0;font-size:16px}
+.tan .kicker,.dark .kicker{color:var(--sage)}
+.h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,5.2vw,80px);line-height:1.04;letter-spacing:-.03em}
+[dir="rtl"] .h2{letter-spacing:0;line-height:1.35;font-weight:700}
+.h2 em{color:var(--green)}
+.tan .h2 em,.dark .h2 em{color:var(--sage)}
+.sub{margin-top:18px;max-width:460px;font-size:clamp(16px,1.25vw,18px)}
+.light .sub{color:var(--muted-ink)}
+.tan .sub,.dark .sub{color:var(--muted-dark)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,64px)}
+.js [data-reveal]{opacity:0;transform:translateY(46px) scale(.985);filter:blur(10px);transition:opacity 1.3s var(--ease-out),transform 1.3s var(--ease-out),filter 1.3s var(--ease-out);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none;filter:none}
+.ph{position:relative;overflow:hidden;margin:0;border-radius:var(--r);background:radial-gradient(circle at 30% 25%,var(--c1,#b98458),var(--c2,#4a2c1d) 80%)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease-out),opacity .6s}
+.js .reveal-img{clip-path:inset(14% 10% 14% 10% round 40px);transition:clip-path 1.6s var(--ease-out)}
+.js .reveal-img img{transform:scale(1.3);filter:saturate(.6) brightness(.85);transition:transform 1.8s var(--ease-out),filter 1.8s var(--ease-out)}
+.js .reveal-img.in{clip-path:inset(0 0 0 0 round var(--r))}
+.js .reveal-img.in img{transform:scale(1.04);filter:none}
+
+/* story */
+.manifesto{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.6vw,54px);line-height:1.16;letter-spacing:-.02em;max-width:1050px}
+[dir="rtl"] .manifesto{letter-spacing:0;line-height:1.6;font-weight:600}
+.manifesto em{color:var(--green)}
+.js .manifesto .word{opacity:.16;transition:opacity .4s linear}
+.js .manifesto .word.lit{opacity:1}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(56px,7vw,100px);align-items:center}
+.story-img{aspect-ratio:4/5}
+.story-img img{object-position:50% 40%}
+.lead{font-size:clamp(17px,1.4vw,21px);color:var(--muted-ink);max-width:480px;margin-bottom:32px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{padding:24px;border-radius:22px;background:var(--paper);box-shadow:0 20px 50px -30px rgba(36,21,13,.35)}
+.stat:nth-child(4){background:var(--green-d);color:var(--on-dark)}
+.stat .num{display:block;font-family:'Fraunces',serif;font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-.03em}
+[dir="rtl"] .stat .num{font-family:var(--display);font-weight:800;letter-spacing:0}
+.stat .num sup{font-size:.36em;color:var(--green);margin-inline-start:4px;vertical-align:top;letter-spacing:0}
+.stat small{display:block;margin-top:8px;font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted-ink)}
+[dir="rtl"] .stat small{letter-spacing:0;font-size:15px}
+.stat:nth-child(4) small{color:rgba(251,243,234,.82)}
+
+/* signatures */
+.sig{position:relative;background:var(--espresso);color:var(--on-dark)}
+.sig-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,4vh,48px)}
+.sig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;width:min(1280px,100% - 2*var(--gut));margin-inline:auto}
+.sig-head .kicker{color:var(--sage)}
+.sig-head .h2 em{color:var(--sage)}
+.sig-progress{width:160px;height:6px;border-radius:6px;background:rgba(251,243,234,.12);position:relative;flex:none;margin-bottom:16px;overflow:hidden}
+.sig-progress i{position:absolute;inset:0;background:var(--sage);transform-origin:left;transform:scaleX(0)}
+.sig-track{display:flex;gap:20px;padding:0 max(var(--gut),(100vw - 1280px)/2);width:max-content;direction:ltr;will-change:transform}
+[dir="rtl"] .card,[dir="rtl"] .card-end{direction:rtl}
+.card{position:relative;flex:none;width:clamp(280px,24vw,360px);height:min(56vh,520px);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;isolation:isolate;transition:transform .7s var(--ease-out)}
+.card:hover{transform:translateY(-8px)}
+.card .ph{position:absolute;inset:0;z-index:-1;border-radius:0}
+.card .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,21,13,0) 38%,rgba(36,21,13,.92) 100%)}
+.card:hover .ph img{transform:scale(1.08)}
+.card-tag{position:absolute;top:20px;inset-inline-end:20px;font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:99px;background:rgba(251,243,234,.94);color:var(--ink)}
+[dir="rtl"] .card-tag{letter-spacing:0;font-size:13px}
+.card-tag.hot{background:#e0702f;color:var(--cream)}
+.card-num{position:absolute;top:20px;inset-inline-start:22px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--green);font-family:'Inter Tight',sans-serif;font-weight:700;font-size:13px}
+.card h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.2vw,34px);line-height:1.1;letter-spacing:-.02em}
+[dir="rtl"] .card h3{letter-spacing:0;font-weight:700;line-height:1.4}
+.card p{margin-top:8px;font-size:15px;color:var(--muted-dark)}
+.card-end{flex:none;width:clamp(260px,22vw,330px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding:0 8px}
+.card-end p{font-family:var(--display);font-size:clamp(26px,2.2vw,34px);line-height:1.2}
+.card-end p em{color:var(--sage)}
+
+/* delivery categories */
+.stack{position:relative;border-radius:44px 44px 0 0;margin-top:-44px;box-shadow:0 -30px 60px -40px rgba(20,10,5,.45)}
+.delivery{z-index:3}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(16px,2.4vw,32px)}
+.cat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.js .cat[data-reveal]{transform:translateY(40px) scale(.8) rotate(-6deg)}
+.js .cat[data-reveal].in{transform:none}
+.cat .circle{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 25%,#b98458,#4a2c1d 80%);box-shadow:0 0 0 6px rgba(251,243,234,.12),0 30px 50px -26px rgba(36,21,13,.8);transition:transform .7s var(--ease-out),box-shadow .5s}
+.cat .circle img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out),opacity .5s}
+.cat:hover .circle{transform:translateY(-8px);box-shadow:0 0 0 6px var(--sage),0 40px 60px -26px rgba(36,21,13,.9)}
+.cat:hover .circle img{transform:scale(1.12) rotate(-3deg)}
+.cat h3{font-family:var(--display);font-weight:500;font-size:clamp(18px,1.5vw,22px);line-height:1.2}
+[dir="rtl"] .cat h3{font-weight:700}
+.cat p{font-family:var(--ui);font-size:13px;color:var(--muted-dark);margin-top:-8px}
+[dir="rtl"] .cat p{font-size:14px}
+.del-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(44px,5vw,64px)}
+
+/* offer */
+.offer{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.offer-img{aspect-ratio:4/5;box-shadow:0 40px 80px -40px rgba(36,21,13,.5)}
+.price{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin:26px 0 22px}
+.price .old{font-family:var(--ui);font-size:20px;color:var(--muted-ink);text-decoration:line-through;text-decoration-color:#c0392b;text-decoration-thickness:2px}
+.price .new{font-family:'Fraunces',serif;font-size:clamp(56px,6vw,88px);line-height:1;color:var(--green);letter-spacing:-.03em}
+.price .new small{font-family:var(--ui);font-size:.3em;font-weight:700;letter-spacing:.1em;color:var(--ink)}
+.perks{list-style:none;display:grid;gap:10px;margin-bottom:30px}
+.perks li{display:flex;align-items:center;gap:12px;font-family:var(--ui);font-size:16px;font-weight:500;color:var(--ink)}
+.perks i{width:24px;height:24px;border-radius:50%;background:var(--green);flex:none;position:relative}
+.perks i::after{content:'';position:absolute;left:8px;top:5px;width:6px;height:11px;border:solid var(--cream);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.btn-walnut{background:var(--walnut);color:var(--cream)}
+.btn-walnut::before{background:var(--walnut-d)}
+#menu .wrap{padding-top:clamp(40px,5vw,72px)}
+/* menu band */
+.band{position:relative;overflow:hidden;border-radius:36px;background:radial-gradient(120% 120% at 85% 20%,#7d9248 0%,#5f7434 50%,#3c4a20 100%);color:var(--on-dark);padding:clamp(40px,6vw,88px);display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:32px;isolation:isolate}
+.band .kicker{color:var(--sage)}
+.band .h2 em{color:var(--sage)}
+.band .sub{color:var(--muted-dark)}
+.band-mark{position:absolute;inset-inline-end:-4%;top:50%;width:min(38vw,460px);transform:translateY(-50%) rotate(-12deg);fill:rgba(251,243,234,.06);z-index:-1;animation:slowspin 30s linear infinite}
+@keyframes slowspin{to{transform:translateY(-50%) rotate(348deg)}}
+.band-cta{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+[dir="rtl"] .band-cta{align-items:flex-start}
+.band-cta small{font-family:var(--ui);font-size:13px;color:var(--muted-dark);direction:ltr}
+.btn-big{padding:22px 40px;font-size:17px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(160px,20vw,290px);gap:16px}
+.g{display:block;position:relative;border-radius:var(--r);overflow:hidden}
+.g .ph{height:100%;border-radius:0}
+.g:hover img{transform:scale(1.12)!important}
+.g1{grid-column:span 2;grid-row:span 2}
+.handle{font-family:var(--ui);font-weight:600;direction:ltr}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:stretch}
+.addr{font-family:var(--display);font-size:clamp(20px,1.7vw,24px);margin-top:28px}
+.addr-sub{color:var(--muted-dark);font-size:16px}
+.hours{list-style:none;display:grid;gap:8px;margin:28px 0 32px}
+.hours li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 20px;border-radius:16px;background:rgba(251,243,234,.08);font-family:var(--ui);font-size:15px;color:var(--muted-dark)}
+[dir="rtl"] .hours li{font-size:16px}
+.hours li>span:last-child{font-variant-numeric:tabular-nums;direction:ltr}
+.hours li.today{background:var(--green-d);color:var(--on-dark);font-weight:600}
+.tt{margin-inline-start:10px;font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--sage);color:var(--ink)}
+[dir="rtl"] .tt{letter-spacing:0;font-size:13px}
+.tt:empty{display:none}
+.map{position:relative;min-height:520px;border-radius:32px;overflow:hidden;background:var(--walnut-d);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.9) contrast(1.02)}
+.map-chip{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:14px;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.4);transition:background .3s}
+.map-chip:hover{background:var(--sage)}
+.map-chip svg{width:16px;height:16px}
+
+/* footer + contact */
+.footer{background:var(--espresso);color:var(--on-dark);padding:var(--sec) 0 28px}
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,4vw,56px);padding:clamp(28px,4.5vw,64px);border-radius:36px;background:linear-gradient(160deg,#33251b,#2a1c13)}
+.contact .h2{font-size:clamp(38px,4.4vw,64px)}
+.contact .h2 em{color:var(--sage)}
+.footer .kicker{color:var(--sage)}
+.c-list li:first-child{grid-column:1/-1}
+.c-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.c-item{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:rgba(251,243,234,.05);transition:background .35s,transform .5s var(--ease-out)}
+a.c-item:hover{background:rgba(185,201,146,.14);transform:translateY(-3px)}
+.c-ic{width:44px;height:44px;border-radius:50%;background:var(--green-d);display:grid;place-items:center;flex:none}
+.c-ic svg{width:19px;height:19px;stroke:var(--sage);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.c-ic svg.fill{fill:var(--sage);stroke:none}
+.c-item small{display:block;font-family:var(--ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dark)}
+[dir="rtl"] .c-item small{letter-spacing:0;font-size:13px}
+.c-item b{display:block;font-family:var(--ui);font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.form{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,3vw,36px);border-radius:28px;background:var(--cream);color:var(--ink)}
+.form h3{font-family:var(--display);font-weight:500;font-size:26px;margin-bottom:6px}
+[dir="rtl"] .form h3{font-weight:700}
+.form label{font-family:var(--ui);font-size:13px;font-weight:600;color:var(--muted-ink)}
+.form input,.form textarea{width:100%;padding:15px 18px;border-radius:16px;border:0;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(42,24,16,.08);font-family:var(--ui);font-size:15px;outline:none;transition:box-shadow .3s}
+.form input:focus,.form textarea:focus{box-shadow:inset 0 0 0 2px var(--green)}
+.form textarea{min-height:130px;resize:vertical}
+.form .btn{margin-top:6px}
+.foot-bar{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(48px,6vw,80px)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--ui);font-size:14px;font-weight:500;color:var(--muted-dark)}
+.foot-links a:hover{color:var(--sage)}
+.socials{display:flex;gap:10px}
+.socials a{width:46px;height:46px;border-radius:50%;background:rgba(251,243,234,.08);display:grid;place-items:center;transition:background .35s,transform .4s var(--ease-out)}
+.socials a:hover{background:var(--green);transform:translateY(-3px)}
+.socials svg{width:19px;height:19px;fill:var(--on-dark)}
+.foot-legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:24px;font-family:var(--ui);font-size:13px;color:var(--muted-dark);box-shadow:inset 0 1px 0 rgba(251,243,234,.06)}
+.foot-legal a:hover{color:var(--sage)}
+
+/* responsive */
+@media (max-width:1180px){.nav-links{display:none}.burger{display:block}}
+@media (max-width:1024px){.cats{grid-template-columns:repeat(3,1fr)}.c-list{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .hero{padding-top:118px}
+  .hero-grid{grid-template-columns:1fr}
+  .stage{max-width:500px;justify-self:center;margin-top:8px}
+  .story-grid,.visit-grid,.contact,.band,.offer{grid-template-columns:1fr}
+  .band-cta{justify-self:start;align-items:flex-start}
+  .sig{height:auto!important}
+  .sig-sticky{position:relative;height:auto;padding:var(--sec) 0 110px}
+  .sig-track{transform:none!important;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gut) 8px}
+  .sig-track::-webkit-scrollbar{display:none}
+  .card{width:76vw;height:450px;scroll-snap-align:center}
+  .card-end{width:68vw}
+  .sig-progress{display:none}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}
+  .map{min-height:380px}
+}
+@media (max-width:560px){
+  .nav{padding-inline:14px;gap:8px}
+  .menu-pill{display:none}
+  .lang button{padding:8px 9px;font-size:12px}
+  .brand img{height:38px}
+  .wordmark{font-size:24px}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .btn{padding:16px 24px}
+  .pick{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body class="is-loading">
+<script>document.documentElement.classList.add('js');try{var L=localStorage.getItem('lattela-lang');if(L==='ku'||L==='ar'){document.documentElement.dir='rtl';document.documentElement.lang=L==='ku'?'ckb':'ar'}}catch(e){}</script>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="drinkA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a3c"/><stop offset=".6" stop-color="#c85a1c"/><stop offset="1" stop-color="#9a3f12"/></linearGradient>
+    <linearGradient id="drinkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd0"/><stop offset="1" stop-color="#e3cf9f"/></linearGradient>
+    <linearGradient id="gloss" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".18" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="beanG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8a4f2a"/><stop offset=".6" stop-color="#4a2410"/><stop offset="1" stop-color="#24100a"/></linearGradient>
+    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3018"/><stop offset=".5" stop-color="#2e160a"/><stop offset="1" stop-color="#1a0b04"/></linearGradient>
+    <g id="beanE"><path d="M20 2 C 8 2, 1 12, 1 24 C 1 37, 10 46, 22 46 C 30 46, 36 42, 39 36 L 33 33 C 31 37, 27 40, 22 40 C 14 40, 8 33, 8 24 C 8 15, 13 8, 20 8 C 27 8, 32 13, 33 20 L 12 26 C 18 22, 26 18, 32 20 Z"/></g>
+    <g id="cupArt">
+      <path d="M30 80 L170 80 L156 262 Q100 270 44 262 Z" fill="url(#drinkA)"/>
+      <rect x="62" y="96" width="34" height="30" rx="6" fill="#fff0dc" fill-opacity=".35" transform="rotate(-12 79 111)"/>
+      <rect x="104" y="90" width="32" height="28" rx="6" fill="#fff0dc" fill-opacity=".3" transform="rotate(10 120 104)"/>
+      <use href="#beanE" transform="translate(76 150) scale(1.2)" fill="#7d9a52"/>
+      <path d="M30 80 L170 80 L156 262 Q100 270 44 262 Z" fill="url(#gloss)"/>
+      <path d="M22 78 Q100 70 178 78 L178 84 Q100 90 22 84 Z" fill="#fff" fill-opacity=".55"/>
+      <path d="M30 80 Q30 18 100 14 Q170 18 170 80 Z" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <path d="M52 66 Q56 32 92 24" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="cupArt2">
+      <rect x="128" y="-10" width="12" height="120" rx="5" fill="#2f7a45" transform="rotate(14 134 50)"/>
+      <path d="M30 80 L170 80 L156 262 Q100 270 44 262 Z" fill="url(#drinkB)"/>
+      <use href="#beanE" transform="translate(76 150) scale(1.2)" fill="#2e4222"/>
+      <path d="M30 80 L170 80 L156 262 Q100 270 44 262 Z" fill="url(#gloss)"/>
+      <path d="M26 84 C 20 60, 50 54, 60 60 C 62 40, 90 34, 104 46 C 116 30, 146 36, 146 58 C 166 56, 182 72, 172 86 Q100 96 26 84 Z" fill="#fffaf0"/>
+      <path d="M60 62 C 70 54, 84 56, 92 64 M110 52 C 120 46, 132 50, 136 60" stroke="#efe2c8" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="beanArt">
+      <ellipse cx="30" cy="40" rx="24" ry="34" fill="url(#beanG)"/>
+      <path d="M30 8 C 18 28, 42 52, 30 72" stroke="#1a0b05" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="20" cy="26" rx="5" ry="10" fill="#ffdcbe" fill-opacity=".2"/>
+    </g>
+    <symbol id="ig" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></symbol>
+    <symbol id="tt" viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.7-3 3.4-2.5V9.7c-3.5-.5-6.5 2.2-6.5 5.6 0 3.3 2.8 5.7 5.7 5.7 3.1 0 5.7-2.6 5.7-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.2-1.5z"/></symbol>
+  </defs>
+</svg>
+
+<!-- Loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-in">
+    <img class="loader-logo" src="logo-light.png" alt="">
+    <div class="loader-sub">لاتێلا</div>
+  </div>
+  <div class="loader-bar"><i id="loaderBar"></i></div>
+</div>
+
+<!-- Nav -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="Lattela Coffee House">
+    <img src="logo-light.png" alt="Lattela coffee house" onload="this.closest('.brand').classList.add('has-img')" onerror="this.remove()">
+    <span class="wordmark"><b>Latt<svg viewBox="0 0 40 48"><use href="#beanE"/></svg>la</b><small>coffee house</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#story" data-i18n="nav.story">Story</a>
+    <a href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
+    <a href="#offer" data-i18n="nav.offer">Offer</a>
+    <a href="#delivery" data-i18n="nav.delivery">Delivery</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="ku" aria-pressed="false">کوردی</button>
+      <button data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <nav aria-label="Mobile">
+    <a href="#story" data-i18n="nav.story">Story</a>
+    <a href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
+    <a href="#offer" data-i18n="nav.offer">Offer</a>
+    <a href="#delivery" data-i18n="nav.delivery">Delivery</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <p><span data-i18n="v.addr">Ri3aya, Slemani</span> · 07:30 – 23:00</p>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker fade-up" style="--d:.8s" data-i18n="hero.kicker">Ri3aya · Slemani</p>
+      <h1 class="hero-title">
+        <span class="ln"><span style="--d:.35s" data-i18n="hero.t1">Start your day</span></span>
+        <span class="ln"><span style="--d:.55s"><span class="hl" data-i18n="hero.t2">with Lattela.</span></span></span>
+      </h1>
+      <p class="hero-p fade-up" style="--d:1s" data-i18n="hero.p"></p>
+      <div class="hero-cta fade-up" style="--d:1.15s">
+        <a class="btn btn-cream" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener"><svg fill="currentColor"><use href="#ig"/></svg>Instagram</a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@lattela.coffee.house" target="_blank" rel="noopener"><svg fill="currentColor"><use href="#tt"/></svg>TikTok</a>
+        <span style="flex-basis:100%;height:0" aria-hidden="true"></span>
+        <a class="btn btn-cream" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span data-i18n="nav.menu">Menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Hero cutouts: cut-iced.png, cut-frappe.png, cut-trio.png -->
+    <div class="stage" id="stage" aria-hidden="true">
+      <svg class="splash reveal-in" data-depth="10" viewBox="0 0 400 330">
+        <path fill="url(#sg)" d="M120 330 C 105 290, 70 280, 40 250 C 20 230, 8 205, 30 205 C 50 205, 52 232, 78 236 C 98 238, 92 205, 88 180 C 84 150, 60 130, 72 110 C 82 94, 102 108, 100 130 C 98 158, 120 176, 132 150 C 142 128, 128 96, 140 70 C 150 50, 172 58, 166 84 C 160 112, 176 140, 194 118 C 208 100, 196 66, 210 40 C 222 18, 246 26, 238 52 C 230 80, 236 112, 258 102 C 276 94, 268 62, 286 52 C 304 42, 318 62, 304 82 C 288 104, 300 136, 320 128 C 340 120, 344 96, 364 102 C 384 108, 378 134, 356 146 C 330 160, 318 200, 300 240 C 290 262, 290 300, 300 330 Z"/>
+        <circle fill="#2e160a" cx="56" cy="160" r="9"/><circle fill="#2e160a" cx="160" cy="22" r="7"/><circle fill="#3a1d0e" cx="330" cy="40" r="10"/><circle fill="#2e160a" cx="380" cy="76" r="5"/><circle fill="#2e160a" cx="20" cy="180" r="5"/><circle fill="#3a1d0e" cx="262" cy="14" r="6"/>
+      </svg>
+      <div class="cut c2 reveal-in" data-depth="18" style="--sd:.15s"><img src="cut-frappe.png" alt="Lattela frappé"></div>
+      <div class="cut c1 reveal-in" data-depth="30" style="--sd:.05s"><img src="cut-iced.png" alt="Lattela iced drinks"></div>
+      <div class="cut c3 reveal-in" data-depth="42" style="--sd:.25s"><img src="cut-trio.png" alt="Lattela frappés"></div>
+      <div class="sphere s1 reveal-in" data-depth="40" style="--sd:.3s"></div>
+      <div class="sphere s2 reveal-in" data-depth="16" style="--sd:.35s"></div>
+      <div class="ring reveal-in" data-depth="26" style="--sd:.4s"></div>
+      <div class="bean b1 reveal-in" data-depth="34"><svg viewBox="0 0 60 80"><use href="#beanArt"/></svg></div>
+      <div class="bean b2 reveal-in" data-depth="48"><svg viewBox="0 0 60 80"><use href="#beanArt"/></svg></div>
+      <div class="bean b3 reveal-in" data-depth="60"><svg viewBox="0 0 60 80"><use href="#beanArt"/></svg></div>
+      <div class="bean b4 reveal-in" data-depth="54"><svg viewBox="0 0 60 80"><use href="#beanArt"/></svg></div>
+      <div class="bean b5 reveal-in" data-depth="44"><svg viewBox="0 0 60 80"><use href="#beanArt"/></svg></div>
+      <div class="shadow"></div>
+      <div class="pick fade-up" style="--d:1.6s"><i><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.2l7.1-.6z"/></svg></i><span><small data-i18n="pick">Today’s pick</small><b id="pickName"></b></span></div>
+    </div>
+  </div>
+
+  <div class="wrap hero-bottom fade-up" style="--d:1.4s">
+    <div class="hero-info">
+      <span class="status" id="status"><i></i><b id="statusText"></b></span>
+      <span data-i18n="hero.kicker">Ri3aya · Slemani</span>
+    </div>
+    <div class="dots" id="dots"><button aria-label="1" aria-current="true"></button><button aria-label="2"></button><button aria-label="3"></button></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- STORY -->
+<section class="section light stack" id="story" style="z-index:2">
+  <div class="wrap">
+    <p class="kicker" data-reveal data-i18n="story.k">Our story</p>
+    <p class="manifesto" id="manifesto" data-i18n="story.m"></p>
+    <div class="story-grid">
+      <figure class="ph story-img reveal-img" data-reveal-img data-parallax="0.06">
+        <img src="place-1.jpg" data-fb="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else{this.style.opacity=0}">
+      </figure>
+      <div>
+        <p class="lead" data-reveal data-i18n="story.lead"></p>
+        <div class="stats" data-reveal>
+          <div class="stat"><span class="num"><span data-count="15.5" data-dec="1">15.5</span><sup data-i18n="st.hrs">hrs</sup></span><small data-i18n="st.hrsL">Open every day</small></div>
+          <div class="stat"><span class="num"><span data-count="7">7</span><sup data-i18n="st.days">days</sup></span><small data-i18n="st.daysL">A week</small></div>
+          <div class="stat"><span class="num"><span data-count="8.6" data-dec="1">8.6</span><sup>K</sup></span><small data-i18n="st.igL">Followers</small></div>
+          <div class="stat"><span class="num" data-i18n="st.free">Free</span><small data-i18n="st.freeL">Parking</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- DELIVERY CATEGORIES -->
+<section class="section tan delivery stack" id="delivery">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="kicker" data-reveal data-i18n="del.k">Delivery</p>
+        <h2 class="h2" data-reveal data-i18n="del.t"></h2>
+      </div>
+      <p class="sub" data-reveal style="--d:.15s" data-i18n="del.p"></p>
+    </div>
+    <!-- Category photos: add cat-1.jpg ... cat-6.jpg to replace these -->
+    <div class="cats">
+      <a class="cat" data-reveal style="--d:0s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat1">Hot coffee</h3></span><p data-i18n="cat1s"></p></a>
+      <a class="cat" data-reveal style="--d:.06s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="drink-iced.png" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat2">Iced drinks</h3></span><p data-i18n="cat2s"></p></a>
+      <a class="cat" data-reveal style="--d:.12s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="drink-frappe.png" alt="" loading="lazy" style="object-position:50% 40%" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat3">Frappés</h3></span><p data-i18n="cat3s"></p></a>
+      <a class="cat" data-reveal style="--d:.18s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat4">Smoothies</h3></span><p data-i18n="cat4s"></p></a>
+      <a class="cat" data-reveal style="--d:.24s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat5">Sandwiches</h3></span><p data-i18n="cat5s"></p></a>
+      <a class="cat" data-reveal style="--d:.3s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat6">Desserts</h3></span><p data-i18n="cat6s"></p></a>
+    </div>
+    <div class="del-cta" data-reveal>
+      <a class="btn btn-cream" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener"><svg fill="currentColor"><use href="#ig"/></svg><span data-i18n="btn.order">Order on Instagram</span></a>
+      <a class="btn btn-ghost" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span data-i18n="btn.fullmenu">Full menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="section light stack" id="offer" style="z-index:4">
+  <div class="wrap offer">
+    <figure class="ph offer-img reveal-img" data-reveal-img><img src="offer.png" alt="Lattela offer: sandwich and drink"></figure>
+    <div>
+      <p class="kicker" data-reveal data-i18n="o.k">Lattela offer</p>
+      <h2 class="h2" data-reveal data-i18n="o.t"></h2>
+      <div class="price" data-reveal>
+        <span class="old ltr">11,000 IQD</span>
+        <span class="new ltr">7,750 <small>IQD</small></span>
+      </div>
+      <ul class="perks" data-reveal>
+        <li><i></i><span data-i18n="o.p1"></span></li>
+        <li><i></i><span data-i18n="o.p2"></span></li>
+      </ul>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-green" href="tel:07707456060"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="ltr">0770 745 6060</span></a>
+        <a class="btn btn-walnut" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener"><svg fill="currentColor"><use href="#ig"/></svg><span data-i18n="btn.order">Order on Instagram</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL MENU BAND -->
+<section class="section light" id="menu" style="padding-top:0;padding-bottom:0;position:relative;z-index:5">
+  <div class="wrap">
+    <div class="band" data-reveal>
+      <svg class="band-mark" viewBox="0 0 40 48" aria-hidden="true"><use href="#beanE"/></svg>
+      <div>
+        <p class="kicker" data-i18n="mb.k">Full menu</p>
+        <h2 class="h2" data-i18n="mb.t"></h2>
+        <p class="sub" data-i18n="mb.p"></p>
+      </div>
+      <div class="band-cta">
+        <a class="btn btn-cream btn-big" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span data-i18n="btn.openmenu">Open the menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <small>m.mynu.app</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section light">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="kicker" data-reveal data-i18n="gal.k">Moments</p>
+        <h2 class="h2" data-reveal data-i18n="gal.t"></h2>
+      </div>
+      <a class="btn btn-green" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener" data-reveal><svg fill="currentColor"><use href="#ig"/></svg><span class="handle">@lattela.cafe</span></a>
+    </div>
+    
+    <div class="gallery">
+      <a class="g g1" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener" aria-label="Instagram"><figure class="ph reveal-img" data-reveal-img><img src="storefront.png" alt="Lattela storefront" loading="lazy"></figure></a>
+      <a class="g" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener" aria-label="Instagram"><figure class="ph reveal-img" data-reveal-img><img src="cups-trio.png" alt="Lattela frappés" loading="lazy"></figure></a>
+      <a class="g" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener" aria-label="Instagram"><figure class="ph reveal-img" data-reveal-img><img src="cups-iced.png" alt="Lattela iced drinks" loading="lazy"></figure></a>
+      <a class="g" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener" aria-label="Instagram"><figure class="ph reveal-img" data-reveal-img><img src="drink-frappe.png" alt="Lattela vanilla frappé" loading="lazy" style="object-position:50% 40%"></figure></a>
+      <a class="g" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener" aria-label="Instagram"><figure class="ph reveal-img" data-reveal-img><img src="place-1.jpg" alt="Inside Lattela" loading="lazy"></figure></a>
+    </div>
+    </div>
+</section>
+
+<!-- VISIT -->
+<section class="section tan stack" id="visit" style="z-index:6">
+  <div class="wrap visit-grid">
+    <div>
+      <p class="kicker" data-reveal data-i18n="v.k">Visit</p>
+      <h2 class="h2" data-reveal data-i18n="v.t"></h2>
+      <p class="addr" data-reveal data-i18n="v.addr">Ri3aya, Slemani</p>
+      <p class="addr-sub" data-reveal data-i18n="v.near"></p>
+      <ul class="hours" id="hours" data-reveal>
+        <li data-day="6"><span><span data-i18n="d6">Saturday</span><em class="tt"></em></span><span>07:30 – 23:00</span></li>
+        <li data-day="0"><span><span data-i18n="d0">Sunday</span><em class="tt"></em></span><span>07:30 – 23:00</span></li>
+        <li data-day="1"><span><span data-i18n="d1">Monday</span><em class="tt"></em></span><span>07:30 – 23:00</span></li>
+        <li data-day="2"><span><span data-i18n="d2">Tuesday</span><em class="tt"></em></span><span>07:30 – 23:00</span></li>
+        <li data-day="3"><span><span data-i18n="d3">Wednesday</span><em class="tt"></em></span><span>07:30 – 23:00</span></li>
+        <li data-day="4"><span><span data-i18n="d4">Thursday</span><em class="tt"></em></span><span>07:30 – 23:00</span></li>
+        <li data-day="5"><span><span data-i18n="d5">Friday</span><em class="tt"></em></span><span>10:00 – 23:00</span></li>
+      </ul>
+      <a class="btn btn-cream" data-reveal href="https://maps.app.goo.gl/hEnaUBjoh6w58guR9" target="_blank" rel="noopener"><span data-i18n="btn.dir">Get directions</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="map" data-reveal>
+      <iframe title="Lattela on Google Maps" src="https://www.google.com/maps?q=HC96%2BWW2%20Lattela%2C%20Sulaymaniyah&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <a class="map-chip" href="https://maps.app.goo.gl/hEnaUBjoh6w58guR9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="btn.maps">Open in Google Maps</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER / CONTACT -->
+<footer class="footer stack" id="contact" style="z-index:7">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <p class="kicker" data-reveal data-i18n="c.k">Contact</p>
+        <h2 class="h2" data-reveal data-i18n="c.t"></h2>
+        <p class="sub" data-reveal data-i18n="c.p"></p>
+        <ul class="c-list" data-reveal>
+          <li><a class="c-item" id="cEmail" href="#"><span class="c-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span><span><small data-i18n="c.email">Email</small><b class="ltr" id="cEmailTxt"></b></span></a></li>
+          <li id="cPhoneRow"><a class="c-item" id="cPhone" href="#"><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small data-i18n="c.phone">Phone</small><b class="ltr" id="cPhoneTxt"></b></span></a></li>
+          <li><a class="c-item" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener"><span class="c-ic"><svg class="fill" viewBox="0 0 24 24"><use href="#ig"/></svg></span><span><small>Instagram</small><b class="ltr">@lattela.cafe</b></span></a></li>
+          <li><a class="c-item" href="https://www.tiktok.com/@lattela.coffee.house" target="_blank" rel="noopener"><span class="c-ic"><svg class="fill" viewBox="0 0 24 24"><use href="#tt"/></svg></span><span><small>TikTok</small><b class="ltr">@lattela.coffee.house</b></span></a></li>
+          <li><a class="c-item" href="https://maps.app.goo.gl/hEnaUBjoh6w58guR9" target="_blank" rel="noopener"><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small data-i18n="c.loc">Location</small><b data-i18n="v.addr">Ri3aya, Slemani</b></span></a></li>
+          <li><div class="c-item"><span class="c-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small data-i18n="c.hours">Hours</small><b data-i18n="c.hoursV"></b></span></div></li>
+        </ul>
+      </div>
+      <form class="form" id="cForm" data-reveal style="--d:.1s">
+        <h3 data-i18n="f.h">Send us a message</h3>
+        <label for="fName" data-i18n="f.name">Your name</label>
+        <input id="fName" name="name" required autocomplete="name">
+        <label for="fMsg" data-i18n="f.msg">Your message</label>
+        <textarea id="fMsg" name="message" required></textarea>
+        <button class="btn btn-green" type="submit"><span data-i18n="f.send">Send message</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </form>
+    </div>
+
+    <div class="foot-bar">
+      <a href="#top" class="brand" aria-label="Lattela Coffee House">
+        <img src="logo-light.png" alt="Lattela coffee house" onload="this.closest('.brand').classList.add('has-img')" onerror="this.remove()">
+        <span class="wordmark"><b>Latt<svg viewBox="0 0 40 48"><use href="#beanE"/></svg>la</b><small>coffee house</small></span>
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#story" data-i18n="nav.story">Story</a>
+        <a href="#delivery" data-i18n="nav.delivery">Delivery</a>
+        <a href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
+        <a href="#visit" data-i18n="nav.visit">Visit</a>
+      </nav>
+      <div class="socials">
+        <a href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+        <a href="https://www.tiktok.com/@lattela.coffee.house" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#tt"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="year">2026</span> Lattela Coffee House. <span data-i18n="f.rights">All rights reserved.</span></span>
+      <a href="#top" data-i18n="f.top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+/* ================= CONTACT DETAILS (edit here) ================= */
+const CONTACT = {
+  email: 'info@lattelacoffeehouse.com',   // change to the real inbox
+  phone: '0770 745 6060'                  // leave empty to hide
+};
+
+/* ================= TRANSLATIONS (edit text here) ================= */
+const I18N = {
+en:{
+  'nav.story':'Story','nav.sig':'Signatures','nav.delivery':'Delivery','nav.offer':'Offer','nav.menu':'Menu','nav.visit':'Visit','nav.contact':'Contact',
+  'hero.kicker':'Ri3aya · Slemani','hero.t1':'Start your day','hero.t2':'with Lattela.',
+  'hero.p':'Coffee, frappés and fresh bites in the heart of Ri3aya. Open daily till 11 pm.',
+  'pick':'Today’s pick','st.open':'Open now · till 23:00','st.closed':'Closed · opens {t}',
+  marquee:['Espresso','Lattes','Frappés','Smoothies','Fresh bites','Free parking'],
+  'story.k':'Our story',
+  'story.m':'Lattela is where Slemani slows down. Good coffee, fresh bites and a seat that feels like yours. <em>Mornings start here. Nights end here.</em>',
+  'story.lead':'From the first espresso at 7:30 to the last frappé at 11. Pull up, park free, stay a while.',
+  'st.hrs':'hrs','st.hrsL':'Open every day','st.days':'days','st.daysL':'A week','st.igL':'Followers','st.free':'Free','st.freeL':'Parking',
+  'sig.k':'Signatures','sig.t':'The ones people <em>come back</em> for.','sig.end':'Want <em>more?</em> See the full menu.',
+  'tag.house':'House','tag.autumn':'Autumn ’26','tag.cold':'Cold','tag.late':'Late night','tag.fresh':'Fresh',
+  'c1.n':'The Lattela Latte','c1.d':'Double shot, velvet milk, a touch of caramel.',
+  'c2.n':'Pumpkin Spice Latte','c2.d':'Spiced pumpkin and espresso. Autumn only.',
+  'c3.n':'Vanilla Frappé','c3.d':'Blended vanilla, ice and whipped cream.',
+  'c4.n':'Loaded Hot Dog','c4.d':'Grilled sausage, soft bun, all the sauces.',
+  'c5.n':'Baguette Club','c5.d':'Crackly baguette, pressed hot.',
+  'c6.n':'Iced Tea','c6.d':'Freshly brewed, poured over ice.',
+  'btn.fullmenu':'Full menu','btn.order':'Order on Instagram','btn.openmenu':'Open the menu','btn.dir':'Get directions','btn.maps':'Open in Google Maps',
+  'del.k':'Delivery','del.t':'What we <em>deliver.</em>','del.p':'Order through Instagram and we bring Lattela to your door.',
+  cat1:'Hot coffee',cat1s:'Lattes, cappuccino, mocha',cat2:'Iced drinks',cat2s:'Iced lattes and teas',cat3:'Frappés',cat3s:'Vanilla, caramel, mocha',
+  cat4:'Smoothies',cat4s:'Berry, mango, fresh fruit',cat5:'Sandwiches',cat5s:'Baguettes and hot dogs',cat6:'Desserts',cat6s:'Cakes, cheesecake, waffles',
+  'mb.k':'Full menu','mb.t':'Every drink. Every bite. <em>Every price.</em>','mb.p':'Browse the full Lattela menu with prices on your phone.',
+  'gal.k':'Moments','gal.t':'Caught on <em>camera.</em>',
+  'v.k':'Visit us','v.t':'Come as <em>you are.</em>','v.addr':'Ri3aya, Slemani','v.near':'Near Italia Ice Cream · Free parking',
+  d0:'Sunday',d1:'Monday',d2:'Tuesday',d3:'Wednesday',d4:'Thursday',d5:'Friday',d6:'Saturday',today:'Today',
+  'o.k':'Lattela offer','o.t':'Sandwich <em>+ drink.</em>','o.p1':'Free delivery on orders over 15,000 IQD','o.p2':'Call or message us to order',
+  'c.k':'Contact','c.t':'Let’s <em>talk.</em>','c.p':'Events, bookings, delivery or feedback. Message us and we will get back to you.',
+  'c.email':'Email','c.phone':'Phone','c.loc':'Location','c.hours':'Hours','c.hoursV':'Sat–Thu 07:30–23:00 · Fri 10:00–23:00',
+  'f.h':'Send us a message','f.name':'Your name','f.msg':'Your message','f.send':'Send message','f.rights':'All rights reserved.','f.top':'Back to top ↑'
+},
+ku:{
+  'nav.story':'چیرۆکمان','nav.sig':'تایبەتەکان','nav.delivery':'گەیاندن','nav.offer':'ئۆفەر','nav.menu':'مینیو','nav.visit':'سەردانمان بکە','nav.contact':'پەیوەندی',
+  'hero.kicker':'ڕیعایە · سلێمانی','hero.t1':'ڕۆژەکەت دەست پێبکە','hero.t2':'لەگەڵ لاتێلا.',
+  'hero.p':'قاوە، فراپێ و خواردنی تازە لە دڵی ڕیعایە. ڕۆژانە تا ١١ی شەو کراوەین.',
+  'pick':'هەڵبژاردەی ئەمڕۆ','st.open':'ئێستا کراوەیە · تا 23:00','st.closed':'داخراوە · {t} دەکرێتەوە',
+  marquee:['ئێسپرێسۆ','لاتە','فراپێ','سمووزی','خواردنی تازە','پارکینگی بێبەرامبەر'],
+  'story.k':'چیرۆکی ئێمە',
+  'story.m':'لاتێلا ئەو شوێنەیە کە سلێمانی تێیدا ئارام دەبێتەوە. قاوەی باش، خواردنی تازە، و کورسییەک کە هی خۆتە. <em>بەیانییەکان لێرە دەست پێدەکەن، شەوەکان لێرە کۆتایی دێن.</em>',
+  'story.lead':'لە یەکەم ئێسپرێسۆی ٧:٣٠ەوە تا دوایین فراپێی ١١ی شەو. وەرە، بە بێبەرامبەر بوەستە، و کەمێک بمێنەوە.',
+  'st.hrs':'کاتژمێر','st.hrsL':'ڕۆژانە کراوەین','st.days':'ڕۆژ','st.daysL':'لە هەفتەیەکدا','st.igL':'فۆڵۆوەر','st.free':'بێبەرامبەر','st.freeL':'پارکینگ',
+  'sig.k':'تایبەتەکانمان','sig.t':'ئەوانەی خەڵک <em>بۆیان دەگەڕێتەوە.</em>','sig.end':'<em>زیاترت</em> دەوێت؟ هەموو مینیوەکە ببینە.',
+  'tag.house':'تایبەت','tag.autumn':'پاییزی ٢٦','tag.cold':'سارد','tag.late':'شەوانە','tag.fresh':'تازە',
+  'c1.n':'لاتەی لاتێلا','c1.d':'دوو شۆت، شیری نەرم و کەمێک کەرامێل.',
+  'c2.n':'لاتەی کولەکە','c2.d':'کولەکەی بەهاراتدار و ئێسپرێسۆ. تەنها لە پاییزدا.',
+  'c3.n':'فراپێی ڤانێلا','c3.d':'ڤانێلای تێکەڵکراو، سەهۆڵ و کرێم.',
+  'c4.n':'هۆت دۆگی تایبەت','c4.d':'سۆسیجی برژاو، نانی نەرم و هەموو سۆسەکان.',
+  'c5.n':'باگێتی کلەب','c5.d':'باگێتی ترسکە، گەرم کراوە.',
+  'c6.n':'چای سارد','c6.d':'تازە دەمکراو، لەسەر سەهۆڵ.',
+  'btn.fullmenu':'هەموو مینیو','btn.order':'لە ئینستاگرام داوا بکە','btn.openmenu':'مینیو بکەرەوە','btn.dir':'نەخشەی ڕێگا','btn.maps':'لە گووگڵ ماپ بیکەرەوە',
+  'del.k':'گەیاندن','del.t':'ئەوەی <em>دەیگەیەنین.</em>','del.p':'لە ڕێگەی ئینستاگرامەوە داوا بکە، لاتێلا دەگەیەنینە بەردەم دەرگاکەت.',
+  cat1:'قاوەی گەرم',cat1s:'لاتە، کاپۆچینۆ، مۆکا',cat2:'خواردنەوەی سارد',cat2s:'ئایس لاتە و چای سارد',cat3:'فراپێ',cat3s:'ڤانێلا، کەرامێل، مۆکا',
+  cat4:'سمووزی',cat4s:'توو، مانگۆ، میوەی تازە',cat5:'ساندویچ',cat5s:'باگێت و هۆت دۆگ',cat6:'شیرینی',cat6s:'کێک، چیزکەیک، وافڵ',
+  'mb.k':'مینیوی تەواو','mb.t':'هەموو خواردنەوەیەک، هەموو خواردنێک، <em>هەموو نرخێک.</em>','mb.p':'هەموو مینیوی لاتێلا لەگەڵ نرخەکان لە مۆبایلەکەت ببینە.',
+  'gal.k':'ساتەکان','gal.t':'لە <em>وێنەدا.</em>',
+  'v.k':'سەردانمان بکە','v.t':'وەک خۆت <em>وەرە.</em>','v.addr':'ڕیعایە، سلێمانی','v.near':'نزیک ئایس کرێمی ئیتاڵیا · پارکینگی بێبەرامبەر',
+  d0:'یەکشەممە',d1:'دووشەممە',d2:'سێشەممە',d3:'چوارشەممە',d4:'پێنجشەممە',d5:'هەینی',d6:'شەممە',today:'ئەمڕۆ',
+  'o.k':'ئۆفەری لاتێلا','o.t':'ساندویچ <em>+ خواردنەوە.</em>','o.p1':'گەیاندنی بێبەرامبەر بۆ داواکاری سەروو 15,000 دینار','o.p2':'بۆ داواکردن پەیوەندیمان پێوە بکە',
+  'c.k':'پەیوەندی','c.t':'<em>قسە بکەین.</em>','c.p':'بۆنە، حجزکردن، گەیاندن یان ڕاوبۆچوون. نامەمان بۆ بنێرە و وەڵامت دەدەینەوە.',
+  'c.email':'ئیمەیڵ','c.phone':'تەلەفۆن','c.loc':'شوێن','c.hours':'کاتەکانی کار','c.hoursV':'شەممە–پێنجشەممە 07:30–23:00 · هەینی 10:00–23:00',
+  'f.h':'نامەمان بۆ بنێرە','f.name':'ناوت','f.msg':'نامەکەت','f.send':'ناردنی نامە','f.rights':'هەموو مافەکان پارێزراون.','f.top':'گەڕانەوە بۆ سەرەوە ↑'
+},
+ar:{
+  'nav.story':'قصتنا','nav.sig':'المميّز','nav.delivery':'التوصيل','nav.offer':'العروض','nav.menu':'المنيو','nav.visit':'زورونا','nav.contact':'تواصل',
+  'hero.kicker':'الرعاية · السليمانية','hero.t1':'ابدأ يومك','hero.t2':'مع لاتيلا.',
+  'hero.p':'قهوة، فرابيه ووجبات طازجة في قلب الرعاية. مفتوح يومياً حتى ١١ مساءً.',
+  'pick':'اختيار اليوم','st.open':'مفتوح الآن · حتى 23:00','st.closed':'مغلق · يفتح {t}',
+  marquee:['إسبريسو','لاتيه','فرابيه','سموذي','وجبات طازجة','موقف مجاني'],
+  'story.k':'قصتنا',
+  'story.m':'لاتيلا هو المكان الذي تهدأ فيه السليمانية. قهوة طيبة، وجبات طازجة، ومقعد تشعر أنه لك. <em>الصباح يبدأ هنا، والليل ينتهي هنا.</em>',
+  'story.lead':'من أول إسبريسو في ٧:٣٠ حتى آخر فرابيه في ١١ مساءً. تعال، اركن مجاناً، وابقَ قليلاً.',
+  'st.hrs':'ساعة','st.hrsL':'مفتوح يومياً','st.days':'أيام','st.daysL':'في الأسبوع','st.igL':'متابع','st.free':'مجاني','st.freeL':'موقف سيارات',
+  'sig.k':'أطباقنا المميزة','sig.t':'ما يعود الناس <em>من أجله.</em>','sig.end':'تريد <em>المزيد؟</em> شاهد المنيو كاملاً.',
+  'tag.house':'خاص','tag.autumn':'خريف ٢٦','tag.cold':'بارد','tag.late':'للسهر','tag.fresh':'طازج',
+  'c1.n':'لاتيه لاتيلا','c1.d':'جرعتان، حليب ناعم ولمسة كراميل.',
+  'c2.n':'لاتيه اليقطين','c2.d':'يقطين بالتوابل وإسبريسو. للخريف فقط.',
+  'c3.n':'فرابيه فانيلا','c3.d':'فانيلا مخفوقة مع الثلج والكريمة.',
+  'c4.n':'هوت دوغ محمّل','c4.d':'نقانق مشوية، خبز طري وكل الصلصات.',
+  'c5.n':'باغيت كلوب','c5.d':'باغيت مقرمش، مكبوس ساخن.',
+  'c6.n':'شاي مثلج','c6.d':'مُحضّر طازجاً على الثلج.',
+  'btn.fullmenu':'المنيو الكامل','btn.order':'اطلب عبر إنستغرام','btn.openmenu':'افتح المنيو','btn.dir':'احصل على الاتجاهات','btn.maps':'افتح في خرائط جوجل',
+  'del.k':'التوصيل','del.t':'ما <em>نوصّله.</em>','del.p':'اطلب عبر إنستغرام ونوصل لاتيلا إلى بابك.',
+  cat1:'قهوة ساخنة',cat1s:'لاتيه، كابتشينو، موكا',cat2:'مشروبات مثلجة',cat2s:'آيس لاتيه وشاي مثلج',cat3:'فرابيه',cat3s:'فانيلا، كراميل، موكا',
+  cat4:'سموذي',cat4s:'توت، مانجو، فواكه طازجة',cat5:'سندويشات',cat5s:'باغيت وهوت دوغ',cat6:'حلويات',cat6s:'كيك، تشيز كيك، وافل',
+  'mb.k':'المنيو الكامل','mb.t':'كل مشروب، كل وجبة، <em>كل الأسعار.</em>','mb.p':'تصفح منيو لاتيلا الكامل مع الأسعار من هاتفك.',
+  'gal.k':'لحظات','gal.t':'بعدسة <em>الكاميرا.</em>',
+  'v.k':'زورونا','v.t':'تعال <em>كما أنت.</em>','v.addr':'الرعاية، السليمانية','v.near':'قرب آيس كريم إيطاليا · موقف مجاني',
+  d0:'الأحد',d1:'الاثنين',d2:'الثلاثاء',d3:'الأربعاء',d4:'الخميس',d5:'الجمعة',d6:'السبت',today:'اليوم',
+  'o.k':'عرض لاتيلا','o.t':'سندويش <em>+ مشروب.</em>','o.p1':'توصيل مجاني للطلبات فوق 15,000 دينار','o.p2':'اتصل بنا أو راسلنا للطلب',
+  'c.k':'تواصل','c.t':'<em>لنتحدث.</em>','c.p':'فعاليات، حجوزات، توصيل أو ملاحظات. راسلنا وسنرد عليك.',
+  'c.email':'البريد الإلكتروني','c.phone':'الهاتف','c.loc':'الموقع','c.hours':'ساعات العمل','c.hoursV':'السبت–الخميس 07:30–23:00 · الجمعة 10:00–23:00',
+  'f.h':'أرسل لنا رسالة','f.name':'اسمك','f.msg':'رسالتك','f.send':'إرسال الرسالة','f.rights':'جميع الحقوق محفوظة.','f.top':'العودة للأعلى ↑'
+}};
+const PICKS = ['c6.n','c3.n','c1.n'];
+
+window.addEventListener('DOMContentLoaded', () => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+  const html = document.documentElement, body = document.body;
+  let lang = 'en';
+  try { const s = localStorage.getItem('lattela-lang'); if (I18N[s]) lang = s; } catch (e) {}
+  let pickIdx = 0, mWords = [];
+
+  /* contact details */
+  $('#cEmail').href = 'mailto:' + CONTACT.email; $('#cEmailTxt').textContent = CONTACT.email;
+  if (CONTACT.phone) { $('#cPhone').href = 'tel:' + CONTACT.phone.replace(/\s/g, ''); $('#cPhoneTxt').textContent = CONTACT.phone; }
+  else $('#cPhoneRow').remove();
+  $('#cForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('#fName').value.trim(), m = $('#fMsg').value.trim();
+    location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Message from ' + n)}&body=${encodeURIComponent(m + '\n\n— ' + n)}`;
+  });
+
+  /* horizontal signatures */
+  function sizeSig() {}
+
+  /* language */
+  const manifesto = $('#manifesto');
+  const splitWords = el => {
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const s = document.createElement('span'); s.className = 'word'; s.textContent = part; frag.appendChild(s);
+        });
+        node.replaceChild(frag, n);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el); return $$('.word', el);
+  };
+  const sep = '<i><svg viewBox="0 0 40 48"><use href="#beanE"/></svg></i>';
+
+  function tick() {
+    const d = I18N[lang];
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Baghdad', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(p => [p.type, p.value]));
+    const day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parts.weekday);
+    const mins = (+parts.hour) * 60 + (+parts.minute);
+    const openAt = day === 5 ? 600 : 450, closeAt = 1380;
+    const isOpen = mins >= openAt && mins < closeAt;
+    const next = mins >= closeAt ? ((day + 1) % 7 === 5 ? '10:00' : '07:30') : (day === 5 ? '10:00' : '07:30');
+    $('#status').classList.toggle('open', isOpen);
+    $('#statusText').textContent = isOpen ? d['st.open'] : d['st.closed'].replace('{t}', next);
+    $$('#hours li').forEach(li => {
+      const t = +li.dataset.day === day;
+      li.classList.toggle('today', t);
+      li.querySelector('.tt').textContent = t ? d.today : '';
+    });
+  }
+  setInterval(tick, 30000);
+
+  function applyLang(l) {
+    lang = l; const d = I18N[l];
+    html.lang = l === 'ku' ? 'ckb' : l;
+    html.dir = l === 'en' ? 'ltr' : 'rtl';
+    $$('[data-i18n]').forEach(el => { const v = d[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
+    const set = d.marquee.map(w => `<span>${w}</span>${sep}`).join('');
+    $('#marqueeTrack').innerHTML = set + set + set + set;
+    mWords = splitWords(manifesto);
+    $('#pickName').textContent = d[PICKS[pickIdx]];
+    $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    try { localStorage.setItem('lattela-lang', l); } catch (e) {}
+    tick(); sizeSig();
+  }
+  $$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  applyLang(lang);
+  $('#year').textContent = new Date().getFullYear();
+
+  /* loader */
+  const bar = $('#loaderBar'), dur = reduce ? 150 : 1500; let t0;
+  const step = t => {
+    if (t0 === undefined) t0 = t;
+    const p = clamp((t - t0) / dur, 0, 1);
+    bar.style.transform = `scaleX(${1 - Math.pow(1 - p, 3)})`;
+    if (p < 1) requestAnimationFrame(step);
+    else { body.classList.remove('is-loading'); body.classList.add('is-loaded'); setTimeout(() => { const l = $('#loader'); if (l) l.remove(); }, 1400); }
+  };
+  requestAnimationFrame(step);
+
+  /* smooth scroll */
+  let lenis = null;
+  const startLenis = () => {
+    if (reduce || !window.Lenis || lenis) return;
+    lenis = new window.Lenis({ lerp: 0.075, wheelMultiplier: .9 });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  };
+  if (window.Lenis) startLenis(); else addEventListener('load', startLenis);
+
+  /* mobile menu + anchors */
+  const burger = $('#burger');
+  const closeMenu = () => { body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); if (lenis) lenis.start(); };
+  burger.addEventListener('click', () => {
+    const open = body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded', String(open));
+    if (lenis) open ? lenis.stop() : lenis.start();
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id === '#') return;
+    const target = id === '#top' ? 0 : $(id);
+    if (target === null) return;
+    e.preventDefault(); closeMenu();
+    if (lenis) lenis.scrollTo(target, { duration: 1.5 });
+    else if (target === 0) scrollTo({ top: 0, behavior: 'smooth' });
+    else target.scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  /* reveal */
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); io.unobserve(en.target);
+    if (en.target.querySelector('[data-count]')) countUp(en.target);
+  }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  $$('[data-reveal],[data-reveal-img]').forEach(el => io.observe(el));
+  function countUp(root) {
+    if (reduce) return;
+    $$('[data-count]', root).forEach(el => {
+      const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0); let s;
+      const f = t => { if (s === undefined) s = t; const p = clamp((t - s) / 1800, 0, 1);
+        el.textContent = (end * (1 - Math.pow(1 - p, 4))).toFixed(dec); if (p < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    });
+  }
+
+  /* hero picks */
+  const dots = $$('#dots button'), pickName = $('#pickName');
+  const setPick = i => {
+    pickIdx = i; dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+    pickName.classList.add('swap');
+    setTimeout(() => { pickName.textContent = I18N[lang][PICKS[i]]; pickName.classList.remove('swap'); }, 300);
+  };
+  const auto = setInterval(() => setPick((pickIdx + 1) % PICKS.length), 4200);
+  dots.forEach((d, i) => d.addEventListener('click', () => { setPick(i); clearInterval(auto); }));
+
+  /* mouse parallax on hero art */
+  const layers = $$('#stage [data-depth]');
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  if (!reduce && matchMedia('(pointer:fine)').matches) {
+    addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
+  }
+
+  /* frame loop */
+  const nav = $('#nav');
+  const parallax = $$('[data-parallax]').map(el => ({ el, img: el.querySelector('img'), k: +el.dataset.parallax }));
+  let lastY = scrollY, dirAcc = 0;
+  const frame = () => {
+    const y = scrollY, vh = innerHeight, dy = y - lastY; lastY = y;
+    nav.classList.toggle('scrolled', y > 40);
+    if (dy !== 0) dirAcc = Math.sign(dy) === Math.sign(dirAcc) ? dirAcc + dy : dy;
+    if (!body.classList.contains('menu-open')) {
+      if (dirAcc > 60 && y > vh * .6) nav.classList.add('hide');
+      else if (dirAcc < -30 || y < 80) nav.classList.remove('hide');
+    }
+    if (!reduce) {
+      cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+      if (y < vh * 1.2) layers.forEach(l => { const k = +l.dataset.depth; l.style.translate = `${(-cx * k).toFixed(1)}px ${(-cy * k - y * k * .008).toFixed(1)}px`; });
+      parallax.forEach(({ el, img, k }) => {
+        if (!img) return; const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        img.style.translate = `0 ${((r.top + r.height / 2 - vh / 2) * -k).toFixed(1)}px`;
+      });
+    }
+    const mr = manifesto.getBoundingClientRect();
+    const mp = clamp((vh * .85 - mr.top) / (mr.height + vh * .35), 0, 1);
+    const lit = Math.round(mp * mWords.length * 1.05);
+    mWords.forEach((w, i) => w.classList.toggle('lit', i < lit));
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>
