@@ -705,7 +705,7 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
   .stage .ring{top:64%!important;right:3%!important;width:17%!important}
   .stage .b2,.stage .b3{display:none}
   .pick{left:0;right:0;bottom:0;margin-inline:auto;width:max-content;max-width:92%}
-  .hero-bottom{margin-top:18px;gap:10px}
+  .hero-bottom{display:none}
   .hero-info{gap:8px 14px;font-size:12px;letter-spacing:.06em}
   .dots{display:none}
 
@@ -940,11 +940,6 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
   </div>
 
   <div class="wrap hero-bottom fade-up" style="--d:1.4s">
-    <div class="hero-info">
-      <span class="status" id="status"><i></i><b id="statusText"></b></span>
-      <span class="xcount"><svg viewBox="0 0 24 24"><use href="#star"/></svg><b id="xcount"></b></span>
-      <span data-i18n="hero.kicker">Ri3aya · Slemani</span>
-    </div>
     <div class="dots" id="dots"><button aria-label="1" aria-current="true"></button><button aria-label="2"></button><button aria-label="3"></button></div>
   </div>
 </section>
@@ -1736,9 +1731,6 @@ window.addEventListener('DOMContentLoaded', () => {
     const openAt = day === 5 ? 600 : 450, closeAt = 1380;
     const isOpen = mins >= openAt && mins < closeAt;
     const next = mins >= closeAt ? ((day + 1) % 7 === 5 ? '10:00' : '07:30') : (day === 5 ? '10:00' : '07:30');
-    $('#status').classList.toggle('open', isOpen);
-    $('#statusText').textContent = isOpen ? d['st.open'] : d['st.closed'].replace('{t}', next);
-    $('#xcount').textContent = xmasText(d);
     $$('#hours li').forEach(li => {
       const t = +li.dataset.day === day;
       li.classList.toggle('today', t);
