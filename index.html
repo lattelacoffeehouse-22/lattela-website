@@ -554,56 +554,6 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
 .cosy-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .cosy-list span{padding:10px 16px;border-radius:99px;background:rgba(255,200,140,.1);box-shadow:inset 0 0 0 1px rgba(255,200,140,.22);font-family:var(--ui);font-size:14px;font-weight:600}
 
-/* ===== Al Shuyukh ===== */
-.als{--a-gold:#ffb040;--a-red:#e8202a;--a-bg:#1a0f0a;position:relative;overflow:hidden;padding:var(--sec) 0 0;background:var(--a-bg);color:#f7efe4}
-.als-bg{position:absolute;inset:-10% 0;opacity:.22;pointer-events:none}
-.als-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.2)}
-.als::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 78% 45%,rgba(255,176,64,.28),transparent 65%),radial-gradient(50% 60% at 10% 90%,rgba(232,32,42,.3),transparent 70%),linear-gradient(90deg,rgba(26,15,10,.96) 0%,rgba(26,15,10,.7) 55%,rgba(26,15,10,.5) 100%)}
-.als-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,80px);align-items:center;padding-bottom:clamp(70px,8vw,120px)}
-.als .kicker{color:var(--a-gold)}
-.als .h2{font-size:clamp(42px,5.6vw,88px)}
-.als .h2 em{font-style:italic;background:linear-gradient(100deg,#ffd27a 0%,#ffb040 35%,#ff6a3a 70%,#e8202a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 6s ease-in-out infinite alternate}
-@keyframes sheen{to{background-position:100% 0}}
-.als .sub{color:rgba(247,239,228,.78);max-width:520px}
-.als-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;list-style:none}
-.als-chips li{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:99px;background:rgba(255,176,64,.1);box-shadow:inset 0 0 0 1px rgba(255,176,64,.3);font-family:var(--ui);font-size:14px;font-weight:600}
-.als-chips li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--a-red);box-shadow:0 0 10px var(--a-red)}
-.als-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
-.btn-als{background:linear-gradient(135deg,#ffc35a,#ff9a1f);color:#2a1607;box-shadow:0 20px 50px -16px rgba(255,160,40,.8)}
-.btn-als::before{background:#fff0cc}
-.btn-als .arr{transition:transform .5s var(--ease-out)}
-.btn-als:hover .arr{transform:translateX(5px)}
-[dir="rtl"] .btn-als:hover .arr{transform:scaleX(-1) translateX(5px)}
-.btn-als-ghost{background:rgba(247,239,228,.08);color:#f7efe4;box-shadow:inset 0 0 0 1px rgba(247,239,228,.25)}
-.btn-als-ghost::before{background:var(--a-red)}
-.als-url{display:block;margin-top:16px;font-family:var(--ui);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,239,228,.55);direction:ltr}
-[dir="rtl"] .als-url{text-align:right}
-.als-art{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center}
-.badge{position:absolute;inset:12%;display:grid;place-items:center;border-radius:50%;z-index:3;transition:transform .8s var(--ease-out)}
-.badge:hover{transform:scale(1.04)}
-.badge::before{content:'';position:absolute;inset:-3%;border-radius:50%;background:conic-gradient(from 0deg,#ffb040,#e8202a,#ffd27a,#ff7a2a,#ffb040);animation:spin 8s linear infinite;filter:blur(1px)}
-.badge::after{content:'';position:absolute;inset:-10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,64,.45),transparent);animation:halo 3s ease-in-out infinite;z-index:-1}
-@keyframes halo{50%{transform:scale(1.12);opacity:.6}}
-.badge-disc{position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#3b2416 0%,#1a0f0a 70%);box-shadow:inset 0 0 40px rgba(0,0,0,.8)}
-.badge-disc img{width:66%;height:auto;filter:drop-shadow(0 10px 30px rgba(255,140,30,.35));animation:logofl 5s ease-in-out infinite}
-@keyframes logofl{50%{transform:translateY(-8px) scale(1.03)}}
-.badge-ring{position:absolute;inset:-14%;width:128%;height:128%;animation:spin 30s linear infinite;pointer-events:none}
-[dir="rtl"] .badge-ring{animation-direction:reverse}
-.badge-ring text{font-family:'Inter Tight',sans-serif;font-size:13.5px;font-weight:700;letter-spacing:.34em;fill:#ffb040}
-.pol{position:absolute;width:30%;padding:8px 8px 26px;background:#fbf4ea;border-radius:6px;box-shadow:0 30px 50px -20px rgba(0,0,0,.8);z-index:2;transition:transform .8s var(--ease-out)}
-.pol img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
-.pol.p1{left:-14%;bottom:-8%;transform:rotate(-12deg)}
-.pol.p2{right:-6%;top:-10%;transform:rotate(10deg)}
-.als-art:hover .pol.p1{transform:rotate(-16deg) translate(-12px,8px)}
-.als-art:hover .pol.p2{transform:rotate(14deg) translate(12px,-8px)}
-.fbean{position:absolute;width:5%;z-index:4;animation:beanf 7s ease-in-out infinite;animation-delay:var(--bd,0s)}
-.fbean svg{width:100%;height:auto;display:block}
-@keyframes beanf{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-22px) rotate(calc(var(--r,0deg) + 40deg))}}
-.als-tape{position:relative;z-index:2;transform:rotate(-2deg);margin:0 -2%;padding:16px 0;background:linear-gradient(90deg,#ff9a1f,#ffb040,#e8202a);color:#1a0f0a;box-shadow:0 -10px 40px -10px rgba(255,140,30,.5)}
-.als-tape .marquee-track{animation-duration:26s}
-.als-tape .marquee-track span{font-weight:800;font-size:15px;letter-spacing:.24em}
-.als-tape .marquee-track i{width:12px;height:12px;border-radius:50%;background:#1a0f0a}
-
 /* hero photo ornaments */
 .orn{position:absolute;top:-8%;transform-origin:50% 0;animation:swing var(--sw,6s) ease-in-out infinite;animation-delay:var(--swd,0s)}
 @keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
@@ -635,10 +585,9 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
 /* responsive */
 @media (max-width:1180px){.nav-links{display:none}.burger{display:block}}
 @media (max-width:1024px){.cats{grid-template-columns:repeat(3,1fr)}.c-list{grid-template-columns:1fr}
-  .wm,.cd-grid,.cosy-grid,.als-grid{grid-template-columns:1fr}
+  .wm,.cd-grid,.cosy-grid{grid-template-columns:1fr}
   .tree{max-width:340px;order:2}
   .hc-ph{min-height:300px}
-  .als-art{max-width:460px}
   .fire{max-width:380px;aspect-ratio:3/4}
 }
 @media (max-width:900px){
@@ -684,8 +633,8 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
   .sub{margin-top:10px}
   .kicker{margin-bottom:14px;font-size:12px}
   .btn{white-space:normal;text-align:center;line-height:1.25}
-  .del-cta,.hero-cta,.cd-cta,.als-cta{gap:10px}
-  .del-cta .btn,.hero-cta .btn,.cd-cta .btn,.als-cta .btn{flex:1 1 auto;padding:15px 18px;font-size:14px;gap:8px}
+  .del-cta,.hero-cta,.cd-cta{gap:10px}
+  .del-cta .btn,.hero-cta .btn,.cd-cta .btn{flex:1 1 auto;padding:15px 18px;font-size:14px;gap:8px}
   .del-cta{justify-content:flex-start;margin-top:32px}
   .marquee{padding:54px 0 40px}
 
@@ -737,19 +686,6 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
   .story-grid{margin-top:40px;gap:26px}
   .lead{margin-bottom:22px}
   .stat{padding:18px}
-
-  /* Al Shuyukh */
-  .als-grid{gap:40px;padding-bottom:64px}
-  .als .h2{font-size:clamp(38px,10.4vw,48px)}
-  .als-chips{gap:8px;margin-top:20px}
-  .als-chips li{padding:8px 13px;font-size:13px}
-  .als-cta{margin-top:26px}
-  .als-art{max-width:290px;width:84%;margin:6px auto 0}
-  .pol{width:24%;padding:4px 4px 12px}
-  .pol.p1{left:-13%;bottom:-13%}
-  .pol.p2{right:-13%;top:-13%}
-  .als-tape{padding:12px 0}
-  .als-tape .marquee-track span{font-size:13px}
 
   /* full menu band */
   #menu .wrap{padding-top:40px}
@@ -874,9 +810,8 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
   <nav class="nav-links" aria-label="Primary">
     <a href="#countdown" data-i18n="nav.cd">Countdown</a>
     <a href="#christmas" data-i18n="nav.xmas">Christmas</a>
-    <a href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
+    <a href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
     <a href="#offer" data-i18n="nav.offer">Offer</a>
-    <a href="#alshuyukh" data-i18n="nav.als">Al Shuyukh</a>
     <a href="#delivery" data-i18n="nav.delivery">Delivery</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
@@ -894,9 +829,8 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
   <nav aria-label="Mobile">
     <a href="#countdown" data-i18n="nav.cd">Countdown</a>
     <a href="#christmas" data-i18n="nav.xmas">Christmas</a>
-    <a href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
+    <a href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
     <a href="#offer" data-i18n="nav.offer">Offer</a>
-    <a href="#alshuyukh" data-i18n="nav.als">Al Shuyukh</a>
     <a href="#delivery" data-i18n="nav.delivery">Delivery</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
@@ -918,7 +852,7 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
         <a class="btn btn-cream" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener"><svg fill="currentColor"><use href="#ig"/></svg>Instagram</a>
         <a class="btn btn-ghost" href="https://www.tiktok.com/@lattela.coffee.house" target="_blank" rel="noopener"><svg fill="currentColor"><use href="#tt"/></svg>TikTok</a>
         <span style="flex-basis:100%;height:0" aria-hidden="true"></span>
-        <a class="btn btn-cream" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span data-i18n="nav.menu">Menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        <a class="btn btn-cream" href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener"><span data-i18n="nav.menu">Menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
       </div>
     </div>
 
@@ -1053,7 +987,7 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
     </div>
     <div class="del-cta" data-reveal>
       <a class="btn btn-walnut" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener"><svg fill="currentColor"><use href="#ig"/></svg><span data-i18n="btn.order">Order on Instagram</span></a>
-      <a class="btn btn-green" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span data-i18n="btn.fullmenu">Full menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn btn-green" href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener"><span data-i18n="btn.fullmenu">Full menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
   </div>
 </section>
@@ -1109,16 +1043,16 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
     </div>
     <!-- Category photos: real Lattela menu photos in xmas/ -->
     <div class="cats">
-      <a class="cat" data-reveal style="--d:0s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="xmas/cat-hot-coffee.webp" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat1">Hot coffee</h3></span><p data-i18n="cat1s"></p></a>
-      <a class="cat" data-reveal style="--d:.06s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="drink-iced.png" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat2">Iced drinks</h3></span><p data-i18n="cat2s"></p></a>
-      <a class="cat" data-reveal style="--d:.12s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="drink-frappe.png" alt="" loading="lazy" style="object-position:50% 40%" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat3">Frappés</h3></span><p data-i18n="cat3s"></p></a>
-      <a class="cat" data-reveal style="--d:.18s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="xmas/cat-milkshake.webp" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat4">Smoothies</h3></span><p data-i18n="cat4s"></p></a>
-      <a class="cat" data-reveal style="--d:.24s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="xmas/cat-sandwich.webp" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat5">Sandwiches</h3></span><p data-i18n="cat5s"></p></a>
-      <a class="cat" data-reveal style="--d:.3s" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span class="circle"><img src="xmas/cat-dessert.webp" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat6">Desserts</h3></span><p data-i18n="cat6s"></p></a>
+      <a class="cat" data-reveal style="--d:0s" href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener"><span class="circle"><img src="xmas/cat-hot-coffee.webp" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat1">Hot coffee</h3></span><p data-i18n="cat1s"></p></a>
+      <a class="cat" data-reveal style="--d:.06s" href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener"><span class="circle"><img src="drink-iced.png" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat2">Iced drinks</h3></span><p data-i18n="cat2s"></p></a>
+      <a class="cat" data-reveal style="--d:.12s" href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener"><span class="circle"><img src="drink-frappe.png" alt="" loading="lazy" style="object-position:50% 40%" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat3">Frappés</h3></span><p data-i18n="cat3s"></p></a>
+      <a class="cat" data-reveal style="--d:.18s" href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener"><span class="circle"><img src="xmas/cat-milkshake.webp" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat4">Smoothies</h3></span><p data-i18n="cat4s"></p></a>
+      <a class="cat" data-reveal style="--d:.24s" href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener"><span class="circle"><img src="xmas/cat-sandwich.webp" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat5">Sandwiches</h3></span><p data-i18n="cat5s"></p></a>
+      <a class="cat" data-reveal style="--d:.3s" href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener"><span class="circle"><img src="xmas/cat-dessert.webp" alt="" loading="lazy" onerror="this.style.opacity=0"></span><span><h3 data-i18n="cat6">Desserts</h3></span><p data-i18n="cat6s"></p></a>
     </div>
     <div class="del-cta" data-reveal>
       <a class="btn btn-cream" href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener"><svg fill="currentColor"><use href="#ig"/></svg><span data-i18n="btn.order">Order on Instagram</span></a>
-      <a class="btn btn-ghost" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span data-i18n="btn.fullmenu">Full menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn btn-ghost" href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener"><span data-i18n="btn.fullmenu">Full menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
   </div>
 </section>
@@ -1146,37 +1080,6 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
   </div>
 </section>
 
-<!-- AL SHUYUKH COFFEE (logo and photos from alshuyukhcoffee.com, in xmas/) -->
-<section class="als stack" id="alshuyukh" style="z-index:8">
-  <div class="als-bg" aria-hidden="true" data-parallax="0.08"><img src="xmas/als-beans.webp" alt="" loading="lazy"></div>
-  <div class="wrap als-grid">
-    <div class="als-copy">
-      <p class="kicker" data-reveal data-i18n="als.k">Coffee for home</p>
-      <h2 class="h2" data-reveal data-i18n="als.t"></h2>
-      <p class="sub" data-reveal data-i18n="als.p"></p>
-      <ul class="als-chips" data-reveal><li data-i18n="als.c1">Fresh roasted beans</li><li data-i18n="als.c2">Espresso machines</li><li data-i18n="als.c3">Barista courses</li></ul>
-      <div class="als-cta" data-reveal>
-        <a class="btn btn-als btn-big" href="https://alshuyukhcoffee.com/" target="_blank" rel="noopener"><span data-i18n="als.b1">Visit Al Shuyukh</span><svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a class="btn btn-als-ghost" href="https://alshuyukhcoffee.com/en/products" target="_blank" rel="noopener"><span data-i18n="als.b2">Get your coffee</span></a>
-      </div>
-      <span class="als-url" data-reveal>alshuyukhcoffee.com</span>
-    </div>
-    <div class="als-art" data-reveal>
-      <div class="pol p1"><img src="xmas/als-drawn.webp" alt="Al Shuyukh, drawn in coffee beans" loading="lazy"></div>
-      <div class="pol p2"><img src="xmas/als-roasted.webp" alt="Freshly roasted beans" loading="lazy"></div>
-      <a class="badge" href="https://alshuyukhcoffee.com/" target="_blank" rel="noopener" aria-label="Al Shuyukh Coffee website">
-        <svg class="badge-ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="ringP" d="M150 150m-128 0a128 128 0 1 1 256 0a128 128 0 1 1-256 0"/></defs><text><textPath href="#ringP">AL SHUYUKH COFFEE ✦ ITALIAN ROASTERY ✦ ERBIL ✦ AL SHUYUKH COFFEE ✦ ITALIAN ROASTERY ✦ ERBIL ✦</textPath></text></svg>
-        <span class="badge-disc"><img src="xmas/als-logo.png" alt="Al Shuyukh Coffee logo"></span>
-      </a>
-      <span class="fbean" style="left:6%;top:12%;--r:-30deg"><svg viewBox="0 0 60 80"><use href="#beanArt"/></svg></span>
-      <span class="fbean" style="right:14%;bottom:6%;--r:40deg;--bd:-2s;width:6%"><svg viewBox="0 0 60 80"><use href="#beanArt"/></svg></span>
-      <span class="fbean" style="right:2%;top:46%;--r:10deg;--bd:-4s;width:4%"><svg viewBox="0 0 60 80"><use href="#beanArt"/></svg></span>
-      <span class="fbean" style="left:40%;top:-2%;--r:70deg;--bd:-1s;width:4%"><svg viewBox="0 0 60 80"><use href="#beanArt"/></svg></span>
-    </div>
-  </div>
-  <div class="als-tape" aria-hidden="true"><div class="marquee-track" id="alsTrack"></div></div>
-</section>
-
 <!-- FULL MENU BAND -->
 <section class="section light" id="menu" style="padding-top:0;padding-bottom:0;position:relative;z-index:9">
   <div class="wrap">
@@ -1189,8 +1092,8 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
       </div>
       <div class="band-cta">
         <img class="band-img" src="xmas/xmas-banner.webp" alt="Lattela Christmas" loading="lazy">
-        <a class="btn btn-cream btn-big" href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener"><span data-i18n="btn.openmenu">Open the menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <small>m.mynu.app</small>
+        <a class="btn btn-cream btn-big" href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener"><span data-i18n="btn.openmenu">Open the menu</span><svg class="flip" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <small>menu.mynu.to</small>
       </div>
     </div>
   </div>
@@ -1280,8 +1183,7 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
       <nav class="foot-links" aria-label="Footer">
         <a href="#story" data-i18n="nav.story">Story</a>
         <a href="#delivery" data-i18n="nav.delivery">Delivery</a>
-        <a href="https://m.mynu.app/mu/798173038939?mynu-fallback=1" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
-        <a href="#alshuyukh" data-i18n="nav.als">Al Shuyukh</a>
+        <a href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
         <a href="#visit" data-i18n="nav.visit">Visit</a>
       </nav>
       <div class="socials">
@@ -1433,7 +1335,7 @@ ar:{
 /* ================= CHRISTMAS 2026 TEXTS (edit here; these replace the same keys above) ================= */
 const XMAS = {
 en:{
-  'nav.cd':'Countdown','nav.als':'Al Shuyukh',
+  'nav.cd':'Countdown',
   marquee:['Merry Christmas','Hot chocolate','Milkshakes','Cosy nights','Free parking','Open till 23:00'],
   'x.k':'Winter menu','x.t':'Warm cups & <em>sweet shakes.</em>','x.p':'Our hot chocolate and milkshakes, made fresh all winter. Ask in the café or order on Instagram.',
   'x.fav':'Winter favourite','x.shake':'Milkshake','sh1':'Chocolate','sh2':'Pistachio','sh3':'Strawberry','sh4':'Vanilla',
@@ -1446,12 +1348,10 @@ en:{
   'cd.hint':'Tap the tree','cd.tap':'Shake the tree','cd.adv':'December · day {n} of 25','cd.advx':'December 25 · Christmas Day',
   'cz.k':'Cosy nights','cz.t':'Cold outside. <em>Warm inside.</em>','cz.p':'Winter evenings are better with a warm cup in your hands. Come in, sit down, stay a while.',
   'cz.l1':'Hot chocolate','cz.l2':'Warm lattes','cz.l3':'Open till 23:00',
-  'als.k':'Coffee for home','als.t':'Love the coffee? <em>Take it home.</em>','als.p':'Beans, espresso machines and barista courses from Al Shuyukh Coffee, the Italian roastery in Erbil.',
-  'als.c1':'Fresh roasted beans','als.c2':'Espresso machines','als.c3':'Barista courses','als.b1':'Visit Al Shuyukh','als.b2':'Get your coffee',
   cat4:'Milkshakes',cat4s:'Chocolate, pistachio, strawberry',cat5s:'Lattela sandwich, club, grilled cheese',cat6s:'San Sebastian, fondant, cakes'
 },
 ku:{
-  'nav.cd':'ژمێرەی کریسمس','nav.als':'بن الشیوخ',
+  'nav.cd':'ژمێرەی کریسمس',
   marquee:['کریسمست پیرۆز','چۆکلێتی گەرم','میلک شەیک','شەوانی ئارام','پارکینگی بێبەرامبەر','تا 23:00 کراوەین'],
   'x.k':'مینیوی زستان','x.t':'کوپی گەرم و <em>شەیکی شیرین.</em>','x.p':'چۆکلێتی گەرم و میلک شەیکەکانمان، هەموو زستان تازە دروست دەکرێن. لە کافێکە داوایان بکە یان لە ئینستاگرام داوا بکە.',
   'x.fav':'دڵخوازی زستان','x.shake':'میلک شەیک','sh1':'چۆکلێت','sh2':'فستق','sh3':'شلک','sh4':'ڤانێلا',
@@ -1464,12 +1364,10 @@ ku:{
   'cd.hint':'دەست لە دارەکە بدە','cd.tap':'دارەکە بجوڵێنە','cd.adv':'کانوونی یەکەم · ڕۆژی {n} لە 25','cd.advx':'25ی کانوونی یەکەم · ڕۆژی کریسمس',
   'cz.k':'شەوانی ئارام','cz.t':'دەرەوە سارد. <em>ژوورەوە گەرم.</em>','cz.p':'ئێوارانی زستان لەگەڵ کوپێکی گەرم خۆشترن. وەرە، دانیشە و کەمێک بمێنەوە.',
   'cz.l1':'چۆکلێتی گەرم','cz.l2':'لاتەی گەرم','cz.l3':'تا 23:00 کراوەین',
-  'als.k':'قاوە بۆ ماڵەوە','als.t':'قاوەکەت بەدڵە؟ <em>بیبە بۆ ماڵەوە.</em>','als.p':'دەنکە قاوە، مەکینەی ئێسپرێسۆ و خولی باریستا لە بن الشیوخ، برژێنەری قاوەی ئیتاڵی لە هەولێر.',
-  'als.c1':'دەنکە قاوەی تازە برژاو','als.c2':'مەکینەی ئێسپرێسۆ','als.c3':'خولی باریستا','als.b1':'سەردانی بن الشیوخ بکە','als.b2':'قاوەکەت وەربگرە',
   cat4:'میلک شەیک',cat4s:'چۆکلێت، فستق، شلک',cat5s:'ساندویچی لاتێلا، کلەب، پەنیری برژاو',cat6s:'سان سێباستیان، فۆندانت، کێک'
 },
 ar:{
-  'nav.cd':'العد التنازلي','nav.als':'بن الشيوخ',
+  'nav.cd':'العد التنازلي',
   marquee:['عيد ميلاد مجيد','شوكولاتة ساخنة','ميلك شيك','ليالٍ دافئة','موقف مجاني','مفتوح حتى 23:00'],
   'x.k':'منيو الشتاء','x.t':'أكواب دافئة و<em>شيك حلو.</em>','x.p':'الشوكولاتة الساخنة والميلك شيك، طازجة طوال الشتاء. اطلبها في المقهى أو عبر إنستغرام.',
   'x.fav':'المفضّل في الشتاء','x.shake':'ميلك شيك','sh1':'شوكولاتة','sh2':'فستق','sh3':'فراولة','sh4':'فانيلا',
@@ -1482,8 +1380,6 @@ ar:{
   'cd.hint':'المس الشجرة','cd.tap':'هزّ الشجرة','cd.adv':'ديسمبر · اليوم {n} من 25','cd.advx':'25 ديسمبر · يوم الميلاد',
   'cz.k':'ليالٍ دافئة','cz.t':'بارد في الخارج. <em>دافئ في الداخل.</em>','cz.p':'أمسيات الشتاء أجمل مع كوب دافئ بين يديك. تعال، اجلس، وابقَ قليلاً.',
   'cz.l1':'شوكولاتة ساخنة','cz.l2':'لاتيه ساخن','cz.l3':'مفتوح حتى 23:00',
-  'als.k':'قهوة للبيت','als.t':'تحب القهوة؟ <em>خذها للبيت.</em>','als.p':'حبوب قهوة، مكائن إسبريسو ودورات باريستا من بن الشيوخ، المحمصة الإيطالية في أربيل.',
-  'als.c1':'حبوب محمصة طازجة','als.c2':'مكائن إسبريسو','als.c3':'دورات باريستا','als.b1':'زُر بن الشيوخ','als.b2':'اطلب قهوتك',
   cat4:'ميلك شيك',cat4s:'شوكولاتة، فستق، فراولة',cat5s:'ساندويش لاتيلا، كلوب، جبنة مشوية',cat6s:'سان سيباستيان، فوندان، كيك'
 }};
 for (const l in XMAS) Object.assign(I18N[l], XMAS[l]);
@@ -1703,9 +1599,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setInterval(() => { const n = cdState(); if (n.mode !== cd.mode || n.d !== cd.d) { cd = n; paintCdText(); } }, 60000);
   cdTick(); setTimeout(() => { cdTick(); setInterval(cdTick, 1000); }, 1000 - (Date.now() % 1000));
 
-  /* ===== Al Shuyukh ribbon ===== */
-  const alsSet = ['Al Shuyukh Coffee', 'Italian roastery', 'Fresh roasted beans', 'alshuyukhcoffee.com', 'Erbil'].map(w => `<span>${w}</span><i></i>`).join('');
-  $('#alsTrack').innerHTML = alsSet.repeat(6);
+
 
   /* ===== tilt cards (mouse only) ===== */
   if (!reduce && matchMedia('(pointer:fine)').matches) $$('[data-tilt]').forEach(el => {
