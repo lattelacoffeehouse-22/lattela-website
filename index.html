@@ -714,6 +714,46 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 }
+
+/* support chat: floating button, chat box (opens at /support) */
+.chat-cta{display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px 18px;border-radius:18px;background:linear-gradient(120deg,rgba(226,189,106,.2),rgba(226,189,106,.06));box-shadow:inset 0 0 0 1px rgba(226,189,106,.32);transition:background .35s,transform .5s var(--ease-out)}
+.chat-cta:hover{transform:translateY(-3px);background:linear-gradient(120deg,rgba(226,189,106,.3),rgba(226,189,106,.1))}
+.chat-cta .c-ic{background:var(--gold);color:var(--ink)}
+.chat-cta .c-ic svg{stroke:var(--ink);fill:none;width:22px;height:22px}
+.chat-cta b{display:block;font-family:var(--ui);font-size:16px;font-weight:600}
+.chat-cta small{display:block;margin-top:2px;font-family:var(--ui);font-size:13px;color:var(--muted-dark)}
+.chat-cta .arrow{width:18px;height:18px;margin-inline-start:auto;flex:none}
+.chat-fab{position:fixed;right:16px;bottom:16px;z-index:62;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 16px;border-radius:99px;background:var(--gold);color:var(--ink);font-family:var(--ui);font-size:15px;font-weight:600;box-shadow:0 14px 34px -14px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .4s var(--ease-out),background .3s}
+.chat-fab:hover{transform:translateY(-3px);background:#ecc97c}
+.chat-fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chat-fab .x,.chat-open .chat-fab .bubble{display:none}
+.chat-open .chat-fab .x{display:block}
+.chat-open .chat-fab{width:52px;padding:0;justify-content:center}
+.chat-open .chat-fab span{display:none}
+.js .chat-fab{opacity:0;pointer-events:none}
+.js .is-loaded .chat-fab{opacity:1;pointer-events:auto;animation:popin .7s var(--ease-out) 1.6s backwards}
+.snow-btn{bottom:80px}
+.chat-box{position:fixed;right:16px;bottom:80px;z-index:120;width:min(410px,calc(100vw - 32px));height:min(680px,calc(100vh - 104px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#fffcf7;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.06);transform-origin:100% 100%;opacity:0;transform:translateY(16px) scale(.96);visibility:hidden;pointer-events:none;transition:opacity .35s var(--ease-out),transform .45s var(--ease-out),visibility 0s .45s}
+@supports(height:100dvh){.chat-box{height:min(680px,calc(100dvh - 104px))}}
+.chat-open .chat-box{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .35s var(--ease-out),transform .45s var(--ease-out),visibility 0s}
+.chat-box iframe{flex:1;display:block;width:100%;min-height:0;border:0;background:#fffcf7}
+.chat-wait{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .4s}
+.chat-box.ready .chat-wait{opacity:0}
+.chat-wait i{display:flex;gap:7px}
+.chat-wait i b{width:9px;height:9px;border-radius:50%;background:var(--walnut);animation:chatdot 1s ease-in-out infinite}
+.chat-wait i b:nth-child(2){animation-delay:.15s}.chat-wait i b:nth-child(3){animation-delay:.3s}
+@keyframes chatdot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+.chat-top{display:none}
+@media (max-width:600px){
+  .chat-box{inset:0;width:auto;height:auto;border-radius:0;transform-origin:50% 100%}
+  .chat-wait{inset:52px 0 0}
+  .chat-top{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;height:52px;padding-inline:16px 6px;background:#2a0810;color:var(--on-dark);font-family:var(--ui);font-size:15px;font-weight:600}
+  .chat-top button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 10px;color:inherit;font:inherit}
+  .chat-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .chat-open,.chat-open body{overflow:hidden}
+  .chat-open .chat-fab,.chat-open .snow-btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){.chat-box,.chat-open .chat-box{transition:none}.chat-wait i b{animation:none;opacity:.6}}
 </style>
 </head>
 <body class="is-loading">
@@ -1163,6 +1203,7 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
           <li><a class="c-item" href="https://maps.app.goo.gl/hEnaUBjoh6w58guR9" target="_blank" rel="noopener"><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small data-i18n="c.loc">Location</small><b data-i18n="v.addr">Ri3aya, Slemani</b></span></a></li>
           <li><div class="c-item"><span class="c-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small data-i18n="c.hours">Hours</small><b data-i18n="c.hoursV"></b></span></div></li>
         </ul>
+        <a class="chat-cta" href="/support" data-chat-open data-reveal><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H10l-6 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></span><span><b data-i18n="sup.chat">Chat with us</b><small data-i18n="sup.sub">Live support in English, Kurdish and Arabic</small></span><svg class="flip arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
       <form class="form" id="cForm" data-reveal style="--d:.1s">
         <h3 data-i18n="f.h">Send us a message</h3>
@@ -1185,6 +1226,7 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
         <a href="#delivery" data-i18n="nav.delivery">Delivery</a>
         <a href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
         <a href="#visit" data-i18n="nav.visit">Visit</a>
+        <a href="/support" data-chat-open data-i18n="sup.btn">Support</a>
       </nav>
       <div class="socials">
         <a href="https://www.instagram.com/lattela.cafe/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
@@ -1200,6 +1242,12 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
 
 <!-- falling snow -->
 <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<button class="chat-fab" id="chatFab" type="button" aria-controls="chatBox" aria-expanded="false"><svg class="bubble" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-6 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="sup.btn">Support</span></button>
+<div class="chat-box" id="chatBox" role="dialog" aria-label="Lattela support chat">
+  <div class="chat-top"><span data-i18n="sup.btn">Support</span><button type="button" id="chatBack"><span data-i18n="sup.back">Back to the website</span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <iframe id="chatFrame" title="Lattela support chat" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <div class="chat-wait" aria-hidden="true"><i><b></b><b></b><b></b></i></div>
+</div>
 <button class="snow-btn" id="snowBtn" type="button" aria-pressed="true" aria-label="Turn snow off"><svg viewBox="0 0 24 24"><use href="#flake"/></svg></button>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
@@ -1753,6 +1801,59 @@ window.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+});
+</script>
+<script>
+/* ================= SUPPORT CHAT (opens at /support) ================= */
+Object.assign(I18N.en, { 'sup.btn': 'Support', 'sup.chat': 'Chat with us', 'sup.sub': 'Live support in English, Kurdish and Arabic', 'sup.back': 'Back to the website', 'sup.close': 'Close chat', 'sup.open': 'Open support chat' });
+Object.assign(I18N.ku, { 'sup.btn': 'پاڵپشتی', 'sup.chat': 'لەگەڵمان چات بکە', 'sup.sub': 'پاڵپشتی ڕاستەوخۆ بە ئینگلیزی، کوردی و عەرەبی', 'sup.back': 'گەڕانەوە بۆ ماڵپەڕ', 'sup.close': 'داخستنی چات', 'sup.open': 'کردنەوەی چاتی پاڵپشتی' });
+Object.assign(I18N.ar, { 'sup.btn': 'الدعم', 'sup.chat': 'تحدث معنا', 'sup.sub': 'دعم مباشر بالعربية والكردية والإنجليزية', 'sup.back': 'العودة إلى الموقع', 'sup.close': 'إغلاق المحادثة', 'sup.open': 'فتح محادثة الدعم' });
+window.addEventListener('DOMContentLoaded', () => {
+  const SUPPORT_URL = 'https://lattela-support.netlify.app/?brand=lattela&embed=1&lang=';
+  const html = document.documentElement;
+  const box = document.getElementById('chatBox'), frame = document.getElementById('chatFrame'), fab = document.getElementById('chatFab');
+  if (!box || !frame || !fab) return;
+  const onSupport = () => /^\/support\/?$/.test(location.pathname);
+  const siteLang = () => html.lang === 'ckb' ? 'ku' : html.lang === 'ar' ? 'ar' : 'en';
+  const title0 = document.title;
+  let open = false, pushed = false, back = null;
+  const labels = () => {
+    const d = I18N[siteLang()] || I18N.en;
+    fab.setAttribute('aria-label', open ? d['sup.close'] : d['sup.open']);
+  };
+  frame.addEventListener('load', () => { if (frame.src) box.classList.add('ready'); });
+  const show = (fromUrl) => {
+    if (open) return;
+    open = true;
+    if (!frame.src) frame.src = SUPPORT_URL + ({ en: 'en', ku: 'ckb', ar: 'ar' })[siteLang()];
+    back = document.activeElement;
+    html.classList.add('chat-open');
+    fab.setAttribute('aria-expanded', 'true');
+    document.title = (I18N[siteLang()] || I18N.en)['sup.btn'] + ' · Lattela Coffee House';
+    if (!fromUrl && !onSupport()) { history.pushState({ lattelaChat: 1 }, '', '/support'); pushed = true; }
+    labels();
+    setTimeout(() => { try { frame.focus(); } catch (e) {} }, 350);
+  };
+  const hide = (fromUrl) => {
+    if (!open) return;
+    open = false;
+    html.classList.remove('chat-open');
+    fab.setAttribute('aria-expanded', 'false');
+    document.title = title0;
+    if (!fromUrl && onSupport()) {
+      if (pushed) { pushed = false; history.back(); } else history.replaceState(null, '', '/');
+    }
+    labels();
+    if (back && back.focus && back !== document.body) back.focus(); else fab.focus();
+  };
+  fab.addEventListener('click', () => (open ? hide() : show()));
+  document.getElementById('chatBack').addEventListener('click', () => hide());
+  document.querySelectorAll('[data-chat-open]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(); }));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) hide(); });
+  addEventListener('popstate', () => { if (onSupport()) show(true); else { pushed = false; hide(true); } });
+  new MutationObserver(labels).observe(html, { attributes: true, attributeFilter: ['lang'] });
+  labels();
+  if (onSupport()) show(true);
 });
 </script>
 <!-- changes from the Lattela admin panel (file written by the panel) -->
