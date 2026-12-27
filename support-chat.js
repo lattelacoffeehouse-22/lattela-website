@@ -15,10 +15,11 @@
       lang: 'Language',
       openTill: 'Open now, until {t}', opensAt: 'Closed now, opens at {t}', opensOn: 'Closed now, opens {d} at {t}',
       hello: 'Hi, what can we get you?', lead: 'Ask us anything in English, Kurdish or Arabic.',
-      hi: 'Hello, I\'m Lattela Coffee House\'s AI, ask me anything.',
+      hi: 'Hello, I\'m Peri, Lattela Coffee House\'s AI, ask me anything.',
+      who: 'I\'m Peri, the AI assistant of Lattela Coffee House. Ask me about drinks, prices, opening hours or delivery. To talk to our team, press "Ask for a person".',
       tMenu: 'See the menu and prices', tHours: 'Opening hours and location', tDel: 'How does delivery work?', tPick: 'Help me choose a drink',
       qDel: 'Do you deliver, and how much does it cost?', qPick: 'Can you help me choose a drink? What do you recommend?',
-      ph: 'Write a message', send: 'Send message', ai: 'AI assistant', team: 'Lattela team', aiNote: 'Answers come from an AI assistant',
+      ph: 'Write a message', send: 'Send message', ai: 'Peri (AI)', team: 'Lattela team', aiNote: 'Peri is an AI assistant',
       teamNote: 'You are chatting with our team', human: 'Ask for a person', fresh: 'New chat', sure: 'Clear this chat?', typing: 'Writing a reply',
       pending: 'We got your message. Someone from our team will answer here.', today: 'Today',
       fail: 'Not sent.', retry: 'Try again', busy: 'Too many messages right now. Wait a minute, or call us.', hfail: 'We could not reach the team. Try again, or call us.',
@@ -33,10 +34,11 @@
       lang: 'زمان',
       openTill: 'ئێستا کراوەیە تا {t}', opensAt: 'ئێستا داخراوە، {t} دەکرێتەوە', opensOn: 'ئێستا داخراوە، {d} {t} دەکرێتەوە',
       hello: 'سڵاو، چیت بۆ ئامادە بکەین؟', lead: 'بە کوردی، عەرەبی یان ئینگلیزی هەرچیت دەوێت بپرسە.',
-      hi: 'سڵاو، من یاریدەدەری AI م لە کافێی لاتێلا، هەرچیت دەوێت لێم بپرسە.',
+      hi: 'سڵاو، من پەریم، یاریدەدەری AI لە کافێی لاتێلا، هەرچیت دەوێت لێم بپرسە.',
+      who: 'من پەریم، یاریدەدەری AI لە کافێی لاتێلا. دەربارەی خواردنەوە، نرخ، کاتی کارکردن یان گەیاندن لێم بپرسە. بۆ قسەکردن لەگەڵ تیمەکەمان، «قسە لەگەڵ کارمەند» دابگرە.',
       tMenu: 'مینیو و نرخەکان ببینە', tHours: 'کاتی کارکردن و ناونیشان', tDel: 'گەیاندن چۆنە؟', tPick: 'یارمەتیم بدە خواردنەوەیەک هەڵبژێرم',
       qDel: 'گەیاندنتان هەیە و نرخەکەی چەندە؟', qPick: 'دەتوانیت یارمەتیم بدەیت خواردنەوەیەک هەڵبژێرم؟ چی پێشنیار دەکەیت؟',
-      ph: 'نامەیەک بنووسە', send: 'ناردنی نامە', ai: 'یاریدەدەری AI', team: 'تیمی لاتێلا', aiNote: 'یاریدەدەرێکی AI وەڵام دەداتەوە',
+      ph: 'نامەیەک بنووسە', send: 'ناردنی نامە', ai: 'پەری (AI)', team: 'تیمی لاتێلا', aiNote: 'پەری، یاریدەدەری AI، وەڵام دەداتەوە',
       teamNote: 'لەگەڵ تیمەکەمان قسە دەکەیت', human: 'قسە لەگەڵ کارمەند', fresh: 'چاتی نوێ', sure: 'ئەم چاتە بسڕدرێتەوە؟', typing: 'وەڵام دەنووسێت',
       pending: 'نامەکەتمان پێگەیشت. کەسێک لە تیمەکەمان لێرە وەڵامت دەداتەوە.', today: 'ئەمڕۆ',
       fail: 'نەنێردرا.', retry: 'دووبارە هەوڵ بدە', busy: 'ئێستا نامەی زۆر نێردراوە. خولەکێک چاوەڕێ بکە، یان پەیوەندیمان پێوە بکە.', hfail: 'نەمانتوانی پەیوەندی بە تیمەکەوە بکەین. دووبارە هەوڵ بدە، یان تەلەفۆنمان بۆ بکە.',
@@ -51,10 +53,11 @@
       lang: 'اللغة',
       openTill: 'مفتوح الآن حتى {t}', opensAt: 'مغلق الآن، نفتح {t}', opensOn: 'مغلق الآن، نفتح {d} {t}',
       hello: 'أهلاً، ماذا نحضّر لك؟', lead: 'اسألنا ما تشاء بالعربية أو الكردية أو الإنجليزية.',
-      hi: 'مرحباً، أنا الذكاء الاصطناعي لمقهى لاتيلا، اسألني عن أي شيء.',
+      hi: 'مرحباً، أنا بيري، الذكاء الاصطناعي لمقهى لاتيلا، اسألني عن أي شيء.',
+      who: 'أنا بيري، الذكاء الاصطناعي لمقهى لاتيلا. اسألني عن المشروبات أو الأسعار أو أوقات العمل أو التوصيل. للتحدث مع فريقنا، اضغط «تحدث مع موظف».',
       tMenu: 'القائمة والأسعار', tHours: 'أوقات العمل والموقع', tDel: 'كيف يعمل التوصيل؟', tPick: 'ساعدني في اختيار مشروب',
       qDel: 'هل لديكم توصيل وكم سعره؟', qPick: 'هل يمكنك مساعدتي في اختيار مشروب؟ بماذا تنصحني؟',
-      ph: 'اكتب رسالة', send: 'إرسال الرسالة', ai: 'مساعد ذكاء اصطناعي', team: 'فريق لاتيلا', aiNote: 'الإجابات من مساعد ذكاء اصطناعي',
+      ph: 'اكتب رسالة', send: 'إرسال الرسالة', ai: 'بيري (AI)', team: 'فريق لاتيلا', aiNote: 'بيري مساعد ذكاء اصطناعي',
       teamNote: 'أنت تتحدث مع فريقنا', human: 'تحدث مع موظف', fresh: 'محادثة جديدة', sure: 'حذف هذه المحادثة؟', typing: 'يكتب رداً',
       pending: 'وصلتنا رسالتك. سيرد عليك أحد أعضاء فريقنا هنا.', today: 'اليوم',
       fail: 'لم تُرسل.', retry: 'حاول مجدداً', busy: 'رسائل كثيرة الآن. انتظر دقيقة أو اتصل بنا.', hfail: 'تعذر الوصول إلى الفريق. حاول مجدداً أو اتصل بنا.',
@@ -195,7 +198,7 @@
   var kind = function (m) { return m.direction === 'in' ? 'me' : m.sender === 'staff' ? 'team' : m.sender === 'system' ? 'sys' : 'ai'; };
 
   // the AI's hello: above the questions, then the first message of every chat
-  function hi() { return el('div', 'sc-m ai first last sc-hi', el('div', 'sc-b', t('hi'))); }
+  function hi() { var p = el('img', 'sc-peri'); p.src = '/peri.svg'; p.alt = ''; return el('div', 'sc-m ai first last sc-hi', [p, el('div', 'sc-b', t('hi'))]); }
   function welcome() {
     var topic = function (ic, k, fn) { var b = el('button', 'sc-topic', [icon(ic), el('span', '', t(k)), icon('go', 'sc-flip')]); b.addEventListener('click', fn); return b; };
     var cups = el('div', 'sc-cups');
@@ -263,9 +266,11 @@
     var post = function () { return call('chat', { businessSlug: 'lattela', message: text }); };
     // Hours, address, delivery, payment, menu and prices are answered here at once from the live data.
     // The question still goes to the support system, so the team inbox and the AI know the conversation.
-    Promise.race([loadCatalog(), new Promise(function (r) { setTimeout(r, 2000); })]).then(function () {
+    // Who Peri is needs no data. The rest waits for the menu data a little: that is quicker than asking the AI.
+    var who = WHO.test(text) && text.length < 60;
+    Promise.race([who || loadCatalog(), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () {
       if (gen !== S.gen) return;
-      var ans = S.mode === 'ai' && S.catalog ? answer(text) : '';
+      var ans = S.mode === 'ai' && (who || S.catalog) ? answer(text) : '';
       if (ans) {
         var a = add('ai', 'now-' + Date.now(), ans);
         done(gen); bgBusy++;
@@ -366,8 +371,12 @@
     });
     return (st ? st.text + '.\n' : '') + runs.map(function (r) { return (r.a === r.b ? d[r.a] : t('rTo', { a: d[r.a], b: d[r.b] }, l)) + ': ' + r.h; }).join('\n');
   }
+  // "who are you?", "what is your name?", "are you a real person?"
+  var WHO = /\b(who (are|r) (you|u)|what('?s| is) (your|ur) name|are (you|u) (an? )?(ai|bot|robot|human|real|person)|who is peri)\b|ناوت چی|تۆ کێی|ڕۆبۆتی|اسمك|من [أا]نت|هل [أا]نت (روبوت|إنسان|انسان)/i;
   function answer(text) {
-    var l = !/[\u0600-\u06ff]/.test(text) ? 'en' : /[ەێۆڕڵیک]/.test(text) ? 'ku' : 'ar', q = norm(text), all = dishes(l), i;
+    var l = !/[\u0600-\u06ff]/.test(text) ? 'en' : /[ەێۆڕڵیک]/.test(text) ? 'ku' : 'ar';
+    if (text.length < 60 && WHO.test(text)) return t('who', null, l);
+    var q = norm(text), all = dishes(l), i;
     if (text.length > 90 || DEEP.test(q)) return '';
     // a dish: "How much is an iced latte?"
     var hits = [], rest = q, names = [];

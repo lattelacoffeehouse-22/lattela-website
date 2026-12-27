@@ -53,6 +53,8 @@
 .sc-day{align-self:center;margin:6px 0 12px;font-size:12.5px;color:var(--c-muted)}
 .sc-m{display:flex;flex-direction:column;align-items:flex-start;max-width:86%;margin-top:3px}
 .sc-m.first{margin-top:14px}
+.sc-hi{flex-direction:row;align-items:flex-end;gap:6px}
+.sc-peri{flex:none;width:78px;height:57px;margin-inline-start:-6px}
 .sc-topics .sc-hi{grid-column:1/-1;margin:8px 0 6px}
 .sc-m.me{align-self:flex-end;align-items:flex-end}
 .sc-who{font-size:12.5px;font-weight:600;color:var(--c-muted);margin:0 4px 4px}
@@ -118,6 +120,7 @@
   .sc-topics{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;margin-top:-34px;padding-top:18px;border-radius:34px 34px 0 0}
   .sc-topic{min-height:66px;font-size:17px}
   .sc-topic:nth-of-type(2){border-top:0}
+  .sc-peri{width:96px;height:71px}
   .sc-m{max-width:74%}.sc-b{padding:12px 17px}
   .sc-form textarea{height:52px;padding:14px 16px;font-size:17px}
   .sc-send{width:52px;height:52px}
