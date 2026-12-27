@@ -1,8 +1,19 @@
 {
   "redirects": [
-    { "source": "/support/", "destination": "/support", "permanent": false }
+    {
+      "source": "/support/",
+      "destination": "/support",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/support", "destination": "/index.html" }
+    {
+      "source": "/api/web/:path*",
+      "destination": "https://lattela-support.netlify.app/api/web/:path*"
+    },
+    {
+      "source": "/support",
+      "destination": "/support.html"
+    }
   ]
 }
