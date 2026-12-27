@@ -1,9 +1,7 @@
-/* The name Lattela is always shown as the logo lettering, never as typed letters.
-   Write "Lattela" (or لاتێلا / لاتيلا) as normal text anywhere on the site. This file swaps
-   it for the logo, in the colour and size of the text around it. It also covers text that
-   appears later: language changes, admin panel edits and chat answers.
-   Left as text: @lattela.cafe and other account names, web addresses, email, and what a
-   customer types in the chat. The outline is traced from brand/logo-green.png. */
+/* In the headline (.hero-title) the name Lattela is shown as the logo lettering. Everywhere else it is
+   normal text with a capital L. Write "Lattela" (or لاتێلا / لاتيلا) as text; this file swaps it for the
+   logo there, also after a language change or an admin panel edit. To show the logo in another place,
+   add that place to ONLY. The outline is traced from brand/logo-green.png. */
 (function () {
   var css = document.createElement('style');
   css.textContent = '.lt-w{white-space:nowrap}' +
@@ -16,11 +14,12 @@
 
   var L = '\\w@/\\-\\u0620-\\u065F\\u0671-\\u06D3\\u06D5-\\u06EF'; // letters that make it part of a longer word or an address
   var NAME = new RegExp('(^|[^.' + L + '])(lattela|لاتێلا|لاتيلا)(?![' + L + ']|\\.\\w)', 'i');
+  var ONLY = '.hero-title';
   var SKIP = 'script,style,textarea,select,title,noscript,svg,.lt,.sc-m.me,[contenteditable]';
 
   function swap(node) {
     var m, el = node.parentElement;
-    if (!el || !NAME.test(node.data) || el.closest(SKIP)) return;
+    if (!el || !NAME.test(node.data) || !el.closest(ONLY) || el.closest(SKIP)) return;
     if (/flex|grid/.test(getComputedStyle(el).display)) { // keep the sentence in one piece there
       var line = document.createElement('span');
       node.replaceWith(line); line.appendChild(node);

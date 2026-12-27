@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 272 1200" width="272" height="1200">
+<!-- Peri in six still parts, one under the other (each 272 x 200): left wing, right wing, face, closed eyes, halo, sparkles.
+     The website stacks and moves the parts (class "peri" in index.html). peri.svg is the same angel in one file. -->
+<defs>
+<radialGradient id="f" gradientUnits="userSpaceOnUse" cx="108" cy="112" r="101"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#fff9f3"/><stop offset="1" stop-color="#fbe3d6"/></radialGradient>
+<linearGradient id="i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5f80"/><stop offset=".5" stop-color="#3f92b1"/><stop offset="1" stop-color="#9adbe6"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cdeefa"/></linearGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#f2c35c"/><stop offset="1" stop-color="#dc9f35"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#ff9f8a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb8a2" stop-opacity="0"/></radialGradient>
+<clipPath id="k"><ellipse cx="120" cy="132" rx="71" ry="62"/></clipPath>
+<path id="t" d="M0-15C2.4-5.4 4.6-2.8 12 0 4.6 2.8 2.4 5.4 0 15-2.4 5.4-4.6 2.8-12 0-4.6-2.8-2.4-5.4 0-15Z"/>
+<g id="w"><path d="M62 142C44 150 24 143 27 129 12 127 8 113 18 106 4 98 3 80 17 75 36 69 55 88 64 112Z" fill="url(#g)" stroke="#83cdea" stroke-width="5"/><path d="M27 129C35 131 42 129 47 125M18 106C29 109 38 108 46 104" fill="none" stroke="#83cdea" stroke-width="4"/></g>
+<g id="e"><ellipse cx="88" cy="132" rx="21" ry="24.5" fill="url(#i)"/><ellipse cx="89" cy="131" rx="10" ry="13" fill="#123a54" opacity=".5"/><ellipse cx="89" cy="147.5" rx="11.5" ry="6" fill="#dff9fc" opacity=".8"/><circle cx="96" cy="120" r="7.6" fill="#fff"/><circle cx="79" cy="136" r="3.8" fill="#fff"/></g>
+<g id="l" fill="none" stroke="#7d4529"><path d="M65 126C66 100 98 94 108 111" stroke-width="4.8"/><path d="M67 115L57 108M65 124L54 121" stroke-width="4"/></g>
+<g id="z"><ellipse cx="86" cy="130" rx="27" ry="30" fill="url(#f)"/><path d="M66 132Q87 150 108 132" fill="none" stroke="#7d4529" stroke-width="4.8"/><path d="M68 136L59 142M75 142L69 149" fill="none" stroke="#7d4529" stroke-width="4"/></g>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(16 -4)"><use xlink:href="#w" href="#w"/></g>
+<g transform="translate(16 196)"><use xlink:href="#w" href="#w" transform="matrix(-1 0 0 1 240 0)"/></g>
+<g transform="translate(16 396)"><ellipse cx="120" cy="132" rx="72" ry="63" fill="url(#f)" stroke="#f3cdb9" stroke-width="3"/>
+<g clip-path="url(#k)"><ellipse cx="68" cy="161" rx="20" ry="14" fill="url(#c)"/><ellipse cx="172" cy="161" rx="20" ry="14" fill="url(#c)"/></g>
+<path d="M64 158l-3 6.5M72 159l-3 6.5M176 158l3 6.5M168 159l3 6.5" fill="none" stroke="#f08873" stroke-width="2.6"/>
+<path d="M77 92Q88 82 99 88M141 88Q152 82 163 92" fill="none" stroke="#b07a58" stroke-width="4.2"/>
+<use xlink:href="#e" href="#e"/><use xlink:href="#l" href="#l"/><use xlink:href="#e" href="#e" x="64"/><use xlink:href="#l" href="#l" transform="matrix(-1 0 0 1 240 0)"/>
+<path d="M107 158Q120 172 133 158" fill="none" stroke="#e5685a" stroke-width="5"/></g>
+<g transform="translate(16 596)"><use xlink:href="#z" href="#z"/><use xlink:href="#z" href="#z" transform="matrix(-1 0 0 1 240 0)"/></g>
+<g transform="translate(16 796)" fill="none"><ellipse cx="120" cy="38" rx="46" ry="14" stroke="#c98a24" stroke-opacity=".35" stroke-width="12"/><ellipse cx="120" cy="37" rx="46" ry="14" stroke="url(#o)" stroke-width="8"/><path d="M88 29Q100 24 114 23.5" stroke="#fff" stroke-opacity=".85" stroke-width="3"/></g>
+<g transform="translate(16 996)" fill="#fff3c9" stroke="#eebc55" stroke-width="3.6"><use xlink:href="#t" href="#t" transform="translate(40 46)"/><use xlink:href="#t" href="#t" transform="translate(17 60) scale(.62)"/><use xlink:href="#t" href="#t" transform="translate(203 44)"/><use xlink:href="#t" href="#t" transform="translate(224 62) scale(.62)"/></g>
+</g></svg>
