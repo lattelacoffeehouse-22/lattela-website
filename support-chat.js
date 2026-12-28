@@ -1,6 +1,6 @@
 /* Lattela support chat, the page /support (support.html).
    Talks to the Lattela support system (lattela-support.netlify.app) through /api/web/* on this
-   site; vercel.json forwards those calls. Menu names: support-menu.js. */
+   site; vercel.json forwards those calls. Menu names: support-menu.js. Recommendations: support-brain.js. */
 (function () {
   'use strict';
   var API = '/api/web/';
@@ -97,7 +97,7 @@
   var store = { get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
   /* ---------- state ---------- */
-  var S = { msgs: [], mode: 'ai', sending: false, pending: false, note: '', loaded: false, catalog: null, clear: false, handing: false, gen: 0 };
+  var S = { msgs: [], mode: 'ai', sending: false, pending: false, note: '', loaded: false, catalog: null, clear: false, handing: false, gen: 0, last: null };
   var token = '', bg = Promise.resolve(), bgBusy = 0;
   var shown = {}; // instant answers by message id
 
@@ -176,6 +176,8 @@
     f.append(text.slice(i));
     return f;
   }
+  // a list of dishes: one row each, the description small below it
+  function rows(text) { return text.split('\n').map(function (x) { return el('div', x.charAt(0) === '\u200b' ? 'sc-why' : x ? 'sc-row' : 'sc-gap', rich(x.replace('\u200b', ''))); }); }
   function act(k, label, fn) {
     var a = el(fn ? 'button' : 'a', 'sc-act', [icon(k === 'full' ? 'menu' : k === 'map' ? 'pin' : k), label || t(k)]);
     if (fn) a.addEventListener('click', fn); else { a.href = LINKS[k]; if (k !== 'call') { a.target = '_blank'; a.rel = 'noopener'; } }
@@ -208,6 +210,9 @@
       topic('menu', 'tMenu', function () { say(t('qMenu')); }), topic('star', 'tPick', function () { say(t('qPick')); }),
       topic('bag', 'tDel', function () { say(t('qDel')); }), topic('clock', 'tHours', function () { say(t('qHours')); })]));
   }
+  // buttons under Peri's own answers: tap instead of typing
+  function chips(m) { return m.chips.map(function (c) { var b = el('button', 'sc-chip', c); b.addEventListener('click', function () { say(c, m.lang); }); return b; }); }
+  function person() { return [act('star', t('human'), function () { human.click(); }), act('call')]; }
   var drawn = {};
   function toEnd() { // show the newest message; when it is longer than the view, start at the question
     var mine = log.querySelectorAll('.sc-m.me'), m = mine[mine.length - 1], end = chatScroll.scrollHeight - chatScroll.clientHeight;
@@ -229,12 +234,12 @@
       var row = el('div', 'sc-m ' + k + (first ? ' first' : '') + (last ? ' last' : ''));
       if (!drawn[m.id]) { drawn[m.id] = 1; if (S.loaded) row.classList.add('sc-new'); }
       if (first && k !== 'me') row.append(el('div', 'sc-who ' + k, t(k === 'ai' ? 'ai' : 'team')));
-      row.append(el('div', 'sc-b', rich(text)));
+      row.append(el('div', 'sc-b', m.chips ? rows(text) : rich(text)));
       if (m.failed) {
         var r = el('button', '', t('retry')); r.addEventListener('click', function () { S.msgs = S.msgs.filter(function (x) { return x !== m; }); say(m.body); });
         row.append(el('div', 'sc-fail', [m.failed === 429 ? t('busy') : t('fail'), ' ', r]));
       } else if (last) row.append(el('div', 'sc-t', time(m.created_at)));
-      if (i === lastOut && i === S.msgs.length - 1) { var a = actions(text); if (a.length) row.append(el('div', 'sc-acts', a)); }
+      if (i === lastOut && i === S.msgs.length - 1) { var a = m.chips ? chips(m) : m.person ? person() : actions(text); if (a.length) row.append(el('div', 'sc-acts', a)); }
       log.append(row);
     });
     if (S.sending) {
@@ -257,7 +262,7 @@
     if (gen !== S.gen) return;
     S.sending = false; grow(); draw();
   }
-  function say(text) {
+  function say(text, l) {
     text = (text || '').trim();
     if (!text || S.sending) return;
     var gen = S.gen, m = { id: 'me-' + Date.now(), direction: 'in', sender: 'customer', body: text, created_at: new Date().toISOString() };
@@ -270,9 +275,12 @@
     var who = WHO.test(text) && text.length < 60;
     Promise.race([who || loadCatalog(), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () {
       if (gen !== S.gen) return;
-      var ans = S.mode === 'ai' && (who || S.catalog) ? answer(text) : '';
-      if (ans) {
-        var a = add('ai', 'now-' + Date.now(), ans);
+      l = l || tongue(text);
+      var mine = S.mode === 'ai' && (who || S.catalog) ? answer(text, l) || think(text, l) : null;
+      if (mine) {
+        var ans = mine.text || mine, a = add('ai', 'now-' + Date.now(), ans);
+        a.chips = mine.chips; a.person = mine.person; a.lang = l;
+        if (mine.last) S.last = mine.last;
         done(gen); bgBusy++;
         bg = bg.then(post).catch(post).then(function (j) {
           if (gen !== S.gen) return;
@@ -287,8 +295,10 @@
       return bg.then(function () { if (gen === S.gen) return post(); }).then(function (j) {
         if (gen !== S.gen) return;
         S.mode = j.mode === 'human' ? 'human' : 'ai';
+        S.last = null;
         if (j.reply) add('ai', j.messageId || 'ai-' + Date.now(), j.reply);
         else if (j.pendingHuman) S.pending = true;
+        else if (S.mode === 'ai') add('ai', 'lost-' + Date.now(), BRAIN.lost(l)).person = true; // the AI sometimes returns nothing
       }).catch(function (e) { m.failed = e.status || 1; }).then(function () { done(gen); });
     });
   }
@@ -318,7 +328,7 @@
   fresh.addEventListener('click', function () {
     clearTimeout(clearT);
     if (!S.clear) { S.clear = true; fresh.textContent = t('sure'); clearT = setTimeout(function () { S.clear = false; fresh.textContent = t('fresh'); }, 4000); return; }
-    S.gen++; S.msgs = []; S.mode = 'ai'; S.pending = S.clear = false; S.note = '';
+    S.gen++; S.msgs = []; S.mode = 'ai'; S.pending = S.clear = false; S.note = ''; S.last = null;
     bg = bg.then(function () { return call('reset', { businessSlug: 'lattela' }); }).catch(function () {});
     draw(); field.focus();
   });
@@ -358,7 +368,7 @@
       var c = M.items[i.title], raw = (i.content.match(/Names:\s*([^\n]+)/) || [])[1] || '';
       // milkshakes and pizza are saved as "Vanilla", "Chicken": too short to match on their own
       var names = [i.title].concat(/ - /.test(i.title) ? [] : raw.split('|'), c ? c.slice(0, 3) : [], (M.also || {})[i.title] || []).map(function (x) { return norm(x).trim(); }).filter(function (x) { return x.length > 1; });
-      return { name: c ? c[L] : i.title, price: i.price, cat: ((i.content.match(/Category:\s*([^\n/]+)/) || [])[1] || '').trim(), names: names };
+      return { title: i.title, en: c ? c[0] : i.title, desc: c && c[L + 3] || '', enDesc: c && c[3] || '', name: c ? c[L] : i.title, price: i.price, cat: ((i.content.match(/Category:\s*([^\n/]+)/) || [])[1] || '').trim(), names: names };
     });
   }
   function hoursText(l) {
@@ -373,15 +383,19 @@
   }
   // "who are you?", "what is your name?", "are you a real person?"
   var WHO = /\b(who (are|r) (you|u)|what('?s| is) (your|ur) name|are (you|u) (an? )?(ai|bot|robot|human|real|person)|who is peri)\b|ناوت چی|تۆ کێی|ڕۆبۆتی|اسمك|من [أا]نت|هل [أا]نت (روبوت|إنسان|انسان)/i;
-  function answer(text) {
-    var l = !/[\u0600-\u06ff]/.test(text) ? 'en' : /[ەێۆڕڵیک]/.test(text) ? 'ku' : 'ar';
+  // the language of a message; Kurdish words without a Kurdish letter follow the language of the page
+  function tongue(x) { return !/[\u0600-\u06ff]/.test(x) ? 'en' : /[ەێۆڕڵیکڤگپچژ]/.test(x) || (lang() === 'ku' && !/[ةإأآىذضظ]|(^|\s)ال/.test(x)) ? 'ku' : 'ar'; }
+  var BRAIN = window.LATTELA_BRAIN || Object.assign(function () { return null; }, { fix: function (x) { return x; }, lost: function (l) { return t('fail', null, l); } });
+  // recommendations, pairings and budgets
+  function think(text, l) { return BRAIN(BRAIN.fix(text), l, { dishes: dishes(l), items: S.catalog.items, last: S.last }); }
+  function answer(text, l) {
     if (text.length < 60 && WHO.test(text)) return t('who', null, l);
-    var q = norm(text), all = dishes(l), i;
+    var q = norm(BRAIN.fix(text)), all = dishes(l), i;
     if (text.length > 90 || DEEP.test(q)) return '';
     // a dish: "How much is an iced latte?"
     var hits = [], rest = q, names = [];
     all.forEach(function (d) { d.names.forEach(function (n) { names.push([n, d]); }); });
-    names.sort(function (a, b) { return b[0].length - a[0].length; }).forEach(function (n) {
+    names.sort(function (a, b) { return b[0].length - a[0].length || (norm(b[1].name).trim() === b[0]) - (norm(a[1].name).trim() === a[0]); }).forEach(function (n) {
       var r = new RegExp(' (?:و?بال|وال|ال|و)?' + n[0] + (/[a-z]/.test(n[0]) ? 's?' : '') + '(?= )');
       if (r.test(rest)) { rest = rest.replace(r, ' '); n[1].hit = 1; hits.push(n[1]); }
     });
