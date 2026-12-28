@@ -106,7 +106,9 @@
     var h = {};
     if (body) h['Content-Type'] = 'application/json';
     if (token) h['x-visitor-token'] = token;
-    return fetch(API + path, { method: body ? 'POST' : 'GET', headers: h, cache: 'no-store', signal: ctl.signal, body: body ? JSON.stringify(body) : undefined })
+    // no cookies: the support system puts the visitor in one, and the next visit would continue the old chat.
+    // Inside one visit the token in the header is enough.
+    return fetch(API + path, { method: body ? 'POST' : 'GET', headers: h, cache: 'no-store', credentials: 'omit', signal: ctl.signal, body: body ? JSON.stringify(body) : undefined })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
           if (!r.ok) { var e = new Error('http'); e.status = r.status; throw e; }
@@ -329,7 +331,7 @@
     clearTimeout(clearT);
     if (!S.clear) { S.clear = true; fresh.textContent = t('sure'); clearT = setTimeout(function () { S.clear = false; fresh.textContent = t('fresh'); }, 4000); return; }
     S.gen++; S.msgs = []; S.mode = 'ai'; S.pending = S.clear = false; S.note = ''; S.last = null;
-    bg = bg.then(function () { return call('reset', { businessSlug: 'lattela' }); }).catch(function () {});
+    bg = bg.then(function () { return call('reset', { businessSlug: 'lattela' }); }).catch(function () {}).then(function () { token = ''; });
     draw(); field.focus();
   });
   function grow() { field.style.height = ''; if (field.value) field.style.height = Math.min(120, field.scrollHeight) + 'px'; send.disabled = S.sending || !field.value.trim(); }
