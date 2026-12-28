@@ -6,6 +6,7 @@
   var API = '/api/web/';
   var PHONE = '+9647707456060';
   var LINKS = { map: 'https://maps.app.goo.gl/hEnaUBjoh6w58guR9', insta: 'https://www.instagram.com/lattela.cafe/', full: 'https://menu.mynu.to/q/lattela/8187?printed=798173038946', call: 'tel:' + PHONE };
+  var TYPING = 1000; // how long the typing dots show at least, in milliseconds
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   var T = {
@@ -274,8 +275,9 @@
     // Hours, address, delivery, payment, menu and prices are answered here at once from the live data.
     // The question still goes to the support system, so the team inbox and the AI know the conversation.
     // Who Peri is needs no data. The rest waits for the menu data a little: that is quicker than asking the AI.
-    var who = WHO.test(text) && text.length < 60;
-    Promise.race([who || loadCatalog(), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () {
+    var who = WHO.test(text) && text.length < 60, after = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    // the typing dots show for a moment before every answer, also when the answer is ready at once
+    Promise.all([Promise.race([who || loadCatalog(), after(4000)]), after(TYPING)]).then(function () {
       if (gen !== S.gen) return;
       l = l || tongue(text);
       var mine = S.mode === 'ai' && (who || S.catalog) ? answer(text, l) || think(text, l) : null;
