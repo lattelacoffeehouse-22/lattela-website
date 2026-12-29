@@ -4,6 +4,16 @@
       "source": "/support/",
       "destination": "/support",
       "permanent": false
+    },
+    {
+      "source": "/play/",
+      "destination": "/play",
+      "permanent": false
+    },
+    {
+      "source": "/staff/",
+      "destination": "/staff",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -14,6 +24,30 @@
     {
       "source": "/support",
       "destination": "/support.html"
+    },
+    {
+      "source": "/api/play/:path*",
+      "destination": "https://lattela-games-test-f47643.netlify.app/api/play/:path*"
+    },
+    {
+      "source": "/api/staff/:path*",
+      "destination": "https://lattela-games-test-f47643.netlify.app/api/staff/:path*"
+    },
+    {
+      "source": "/play",
+      "destination": "/play.html"
+    },
+    {
+      "source": "/play/:code",
+      "destination": "/play.html"
+    },
+    {
+      "source": "/t/:code",
+      "destination": "/ticket.html"
+    },
+    {
+      "source": "/staff",
+      "destination": "/staff.html"
     }
   ]
 }
