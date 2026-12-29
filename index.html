@@ -768,6 +768,18 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
 .roam-say button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .snow-btn{bottom:140px}
 @media (max-width:600px){.roam-a{width:109px;height:80px}.roam-say a{font-size:15px}.snow-btn{bottom:108px}}
+.gms{padding:clamp(72px,8vw,120px) 0 clamp(112px,12vw,170px);background:var(--cream);color:var(--ink)}
+.gms-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 48px;margin-bottom:clamp(26px,3.4vw,44px)}.gms-head .sub{max-width:44ch;margin:0;text-wrap:pretty}
+.gms-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.gm-c{position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:1.12;border-radius:34px;overflow:hidden;background:#2a0710;color:var(--on-dark);text-align:start;font-family:var(--ui);cursor:pointer;box-shadow:0 40px 70px -44px rgba(60,8,18,.9)}
+.gm-c img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}.gm-c:hover img,.gm-c:focus-visible img{transform:scale(1.06)}
+.gm-c::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 34%,rgba(34,5,12,.94) 80%)}
+.gm-x{position:absolute;inset-inline:clamp(20px,2.6vw,38px);bottom:clamp(20px,2.6vw,36px);display:block}
+.gm-x b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(32px,3.6vw,54px);line-height:1.15;letter-spacing:-.02em}[dir=rtl] .gm-x b{letter-spacing:0;font-weight:800;line-height:1.5}
+.gm-x small{display:block;margin:4px 0 18px;font-size:17px;line-height:1.5;color:rgba(251,243,234,.88)}
+.gm-p{display:inline-grid;place-items:center;min-height:54px;padding:0 38px;border-radius:99px;background:linear-gradient(100deg,#f7dc9d,#e2bd6a);color:var(--ink);font-size:18px;font-weight:700;transition:transform .5s var(--ease-out)}.gm-c:hover .gm-p{transform:translateY(-3px)}
+.gms-pz .pz{width:fit-content;max-width:100%;margin:22px auto 0;font-family:var(--ui)}
+@media (max-width:760px){.gms-row{grid-template-columns:1fr}.gm-c{aspect-ratio:.8;border-radius:28px}.gm-c img{height:auto;bottom:auto}.gm-c::after{background:linear-gradient(transparent 46%,#22050c 74%)}}
 .ask{padding:clamp(96px,11vw,150px) 0 clamp(130px,14vw,190px);overflow:hidden;background:#3a0912;color:var(--on-dark);text-align:center}
 .ask-glow{position:absolute;inset:-30%;pointer-events:none;background:radial-gradient(38% 34% at 34% 42%,rgba(190,40,52,.75),transparent 70%),radial-gradient(34% 30% at 68% 60%,rgba(226,160,70,.34),transparent 70%);animation:askGlow 16s ease-in-out infinite alternate}
 @keyframes askGlow{to{transform:translate(7%,-5%) rotate(14deg) scale(1.12)}}
@@ -802,6 +814,7 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
   .ask-cup:nth-of-type(1){left:4%}.ask-cup:nth-of-type(2){left:27%;margin-top:26px}.ask-cup:nth-of-type(3){right:27%}.ask-cup:nth-of-type(4){right:4%;margin-top:26px}
   .ask-btn{height:88px;gap:10px;padding-inline:24px 12px}.ask-tx b{font-size:21px}.ask-q{font-size:15px}.ask-go .peri{width:100px}}
 @media (max-width:480px){.ask-cup{width:76px}}
+@media (max-width:360px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.stat{padding:14px}.stat .num{font-size:30px}}
 @media (prefers-reduced-motion:reduce){.roam.rest .roam-a{animation:none}}
 </style>
 <link rel="prefetch" href="/support">
@@ -809,6 +822,7 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
 <link rel="prefetch" href="/support-chat.css">
 </head>
 <body class="is-loading">
+<link rel="stylesheet" href="/games/choose.css">
 <script>document.documentElement.classList.add('js');try{var L=localStorage.getItem('lattela-lang');if(L==='ku'||L==='ar'){document.documentElement.dir='rtl';document.documentElement.lang=L==='ku'?'ckb':'ar'}}catch(e){}</script>
 <div class="grain" aria-hidden="true"></div>
 
@@ -905,6 +919,7 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
     <a href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
     <a href="#offer" data-i18n="nav.offer">Offer</a>
     <a href="#delivery" data-i18n="nav.delivery">Delivery</a>
+    <a href="#games" data-i18n="nav.games">Games</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
   <div class="nav-right">
@@ -924,6 +939,7 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
     <a href="https://menu.mynu.to/q/lattela/8187?printed=798173038946" target="_blank" rel="noopener" data-i18n="nav.menu">Menu</a>
     <a href="#offer" data-i18n="nav.offer">Offer</a>
     <a href="#delivery" data-i18n="nav.delivery">Delivery</a>
+    <a href="#games" data-i18n="nav.games">Games</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
   <p><span data-i18n="v.addr">Ri3aya, Slemani</span> · 07:30 – 23:00</p>
@@ -1055,6 +1071,21 @@ a.c-item:hover{background:rgba(226,189,106,.14);transform:translateY(-3px)}
     <p class="sub" data-reveal data-i18n="ask.p">Prices, drinks, opening hours or delivery, in English, Kurdish or Arabic.</p>
     <a class="ask-btn" href="/support"><span class="ask-in" aria-hidden="true"></span><span class="ask-tx"><b data-i18n="sup.chat">Chat with Peri</b><span class="ask-q" id="askQ" aria-hidden="true">How much is an iced latte?</span></span><span class="ask-go"><span class="peri" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span></a>
     <div class="ask-links"><a href="/support#menu" data-i18n="ask.menu">Menu and prices</a><a href="/support#hours" data-i18n="ask.hours">Opening hours</a><a href="/support#delivery" data-i18n="ask.del">Delivery</a></div>
+  </div>
+</section>
+
+<!-- GAMES: chess and Last Sip. The window "how do you want to play" is games/core.js, the games are on /play -->
+<section class="gms stack" id="games" style="z-index:2">
+  <div class="wrap">
+    <div class="gms-head">
+      <h2 class="h2" data-reveal data-i18n="gms.t">Play a game with us.</h2>
+      <p class="sub" data-reveal style="--d:.1s" data-i18n="gms.p">Play against Peri, or let your friends scan a barcode and join on their own phones.</p>
+    </div>
+    <div class="gms-row">
+      <button class="gm-c" data-game="cards" data-reveal><img src="/games/cards.webp" alt="" loading="lazy" width="1000" height="1000"><span class="gm-x"><b data-i18n="gms.cards">Last Sip</b><small data-i18n="gms.cardsD">Match colours and numbers and get rid of your cards. The first with 500 points wins.</small><span class="gm-p" data-i18n="gms.play">Play</span></span></button>
+      <button class="gm-c" data-game="chess" data-reveal style="--d:.1s"><img src="/games/chess.webp" alt="" loading="lazy" width="1000" height="1000"><span class="gm-x"><b data-i18n="gms.chess">Chess</b><small data-i18n="gms.chessD">The classic game on the Lattela board.</small><span class="gm-p" data-i18n="gms.play">Play</span></span></button>
+    </div>
+    <div class="gms-pz" id="gmsPrize"></div>
   </div>
 </section>
 
@@ -1862,8 +1893,11 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 /* ================= SUPPORT (the chat itself is support.html) ================= */
+Object.assign(I18N.en, { 'nav.games': "Games", 'gms.t': "Play a game with us.", 'gms.p': "Play against Peri, or let your friends scan a barcode and join on their own phones.", 'gms.cards': "Last Sip", 'gms.cardsD': "Match colours and numbers and get rid of your cards. The first with 500 points wins.", 'gms.chess': "Chess", 'gms.chessD': "The classic game on the Lattela board.", 'gms.play': "Play" });
 Object.assign(I18N.en, { 'sup.btn': 'Support', 'sup.chat': 'Chat with Peri', 'sup.sub': 'Live support in English, Kurdish and Arabic', 'ask.t': 'Craving something? Just ask.', 'ask.p': 'Prices, drinks, opening hours or delivery, in English, Kurdish or Arabic.', 'ask.menu': 'Menu and prices', 'ask.hours': 'Opening hours', 'ask.del': 'Delivery' });
+Object.assign(I18N.ku, { 'nav.games': "یارییەکان", 'gms.t': "وەرە با یاری بکەین.", 'gms.p': "یاری لەگەڵ پەری بکە، یان با هاوڕێکانت بارکۆدێک سکان بکەن و بە مۆبایلی خۆیان بەشداری بکەن.", 'gms.cards': "دوا قوم", 'gms.cardsD': "ڕەنگ و ژمارەکان بگونجێنە و کارتەکانت تەواو بکە. یەکەم کەس کە بگاتە 500 خاڵ دەیباتەوە.", 'gms.chess': "شەترەنج", 'gms.chessD': "یارییە کۆنەکە لەسەر تەختەی لاتێلا.", 'gms.play': "یاری بکە" });
 Object.assign(I18N.ku, { 'sup.btn': 'پاڵپشتی', 'sup.chat': 'لەگەڵ پەری چات بکە', 'sup.sub': 'پاڵپشتی ڕاستەوخۆ بە ئینگلیزی، کوردی و عەرەبی', 'ask.t': 'دڵت چی دەوێت؟ تەنها بپرسە.', 'ask.p': 'نرخ، خواردنەوە، کاتی کارکردن یان گەیاندن، بە کوردی، عەرەبی یان ئینگلیزی.', 'ask.menu': 'مینیو و نرخەکان', 'ask.hours': 'کاتی کارکردن', 'ask.del': 'گەیاندن' });
+Object.assign(I18N.ar, { 'nav.games': "الألعاب", 'gms.t': "تعال نلعب معاً.", 'gms.p': "العب ضد بيري، أو دع أصدقاءك يمسحون الباركود وينضمون من هواتفهم.", 'gms.cards': "آخر رشفة", 'gms.cardsD': "طابق الألوان والأرقام وتخلّص من أوراقك. أول من يصل إلى 500 نقطة يفوز.", 'gms.chess': "شطرنج", 'gms.chessD': "اللعبة الكلاسيكية على رقعة لاتيلا.", 'gms.play': "العب" });
 Object.assign(I18N.ar, { 'sup.btn': 'الدعم', 'sup.chat': 'تحدث مع بيري', 'sup.sub': 'دعم مباشر بالعربية والكردية والإنجليزية', 'ask.t': 'تشتهي شيئاً؟ فقط اسأل.', 'ask.p': 'الأسعار أو المشروبات أو أوقات العمل أو التوصيل، بالعربية أو الكردية أو الإنجليزية.', 'ask.menu': 'القائمة والأسعار', 'ask.hours': 'أوقات العمل', 'ask.del': 'التوصيل' });
 (() => {
   const Q = {
@@ -2028,5 +2062,16 @@ Object.assign(I18N.ar, { 'sup.btn': 'الدعم', 'sup.chat': 'تحدث مع ب�
 <script src="lattela-edits.js"></script>
 <!-- shows the name Lattela as the logo in the headline; keep it last -->
 <script src="/lattela-logo.js"></script>
+<script src="/games/core.js"></script>
+<script>
+/* games section: a card opens the "how do you want to play" window; the prize of the day comes from the server */
+(() => {
+  document.querySelectorAll('.gm-c').forEach(b => b.addEventListener('click', () => LG.choose(b.dataset.game)));
+  let prize = null; const box = document.getElementById('gmsPrize'), put = () => box.replaceChildren(...(prize ? [LG.prize(prize)] : []));
+  // asked only when somebody reaches the games, so a visit to the website does not wake the game server; a prize that is still a test is not announced here
+  new IntersectionObserver((l, io) => { if (!l.some(e => e.isIntersecting)) return; io.disconnect(); LG.api('/api/play/info').then(j => { prize = j.prize && !j.prize.test ? j.prize : null; put(); }, () => {}); }, { rootMargin: '200px' }).observe(document.getElementById('games'));
+  new MutationObserver(put).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+</script>
 </body>
 </html>
