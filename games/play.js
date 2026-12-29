@@ -67,12 +67,22 @@
       stage.replaceChildren(h('div.card-box', h('p.inv', t('invited', i.names[0] || 'Lattela')), h('h2', '@' + i.game), i.prize ? LG.prize(i.prize) : h('p.pk-p', '@' + i.game + 'D'), h('form', { novalidate: true, onsubmit: function (e) { e.preventDefault(); if (!n.value.trim()) { LG.say(msg, 'needName'); return n.focus(); } LG.keep('name', n.value.trim()); b.disabled = true; LG.enter(code, n.value.trim()).then(function (j) { token = j.token; listen(); }, function (e) { b.disabled = false; msg.textContent = LG.error(e); }); } }, h('label', { 'for': 'wn' }, '@name'), n, msg, b))); if (!matchMedia('(pointer:coarse)').matches) n.focus();
     }
     function listen() {
-      if (dead) return; es = new EventSource('/api/play/rooms/' + code + '/live?s=' + encodeURIComponent(token));
-      es.onmessage = function (e) { tries = 0; off.hidden = true; var nv = JSON.parse(e.data), old = v; v = nv; if (old && nv.status === 'lobby' && nv.seats.length > old.seats.length) LG.sound('join'); show(); };
+      // asks "anything new?" again and again; the server answers when something happens, after 25 seconds at the latest
+      if (dead) return; if (es) es.close(); var id = '', n = 0, stop = null, me = es = { at: 0, close: function () { me.shut = true; if (stop) stop.abort(); } };
+      var news = function (nv) { var old = v; v = nv; if (old && nv.status === 'lobby' && nv.seats.length > old.seats.length) LG.sound('join'); show(); };
+      (function next() {
+        stop = new AbortController(); me.at = Date.now(); var c = stop, late = setTimeout(function () { c.abort(); }, 35000);
+        fetch('/api/play/rooms/' + code + '/live?s=' + encodeURIComponent(token) + '&b=' + id + '&n=' + n, { signal: c.signal, cache: 'no-store' }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (j) {
+          clearTimeout(late); if (me.shut) return; id = j.id; n = j.n; tries = 0; off.hidden = true; j.m.forEach(function (x) { try { news(x); } catch (e) { setTimeout(function () { throw e; }); } });
+          if (me.shut) return; if (j.end === 'sleep') asleep(); else if (j.end) broken(); else next();
+        }, function () { clearTimeout(late); if (!me.shut) broken(); });
+      })();
       // nobody touched the game for a long time: the server paused it
-      es.addEventListener('sleep', function () { es.close(); if (dead) return; off.hidden = true; var d = sheet(h('h2', '@asleep'), h('button.pk-go', { onclick: function () { d.close(); } }, '@wake')); d.classList.add('ask'); d.addEventListener('close', listen); });
-      es.onerror = function () { es.close(); if (dead) return; if (tries++ > 0) off.hidden = false; LG.api('/api/play/rooms/' + code, null, { 'x-seat': token }).then(function (i) { if (i.seat === false) { LG.keep('seat-' + code, null); token = null; dead = true; welcome(i); } else setTimeout(listen, Math.min(4000, 700 * tries)); }, function (e) { if (e.code === 'gone') { LG.keep('seat-' + code, null); dead = true; off.hidden = true; clean0(); sorry(e); } else setTimeout(listen, 1500); }); };
+      function asleep() { me.close(); if (dead) return; off.hidden = true; var d = sheet(h('h2', '@asleep'), h('button.pk-go', { onclick: function () { d.close(); } }, '@wake')); d.classList.add('ask'); d.addEventListener('close', listen); }
+      function broken() { me.close(); if (dead) return; if (tries++ > 0) off.hidden = false; LG.api('/api/play/rooms/' + code, null, { 'x-seat': token }).then(function (i) { if (i.seat === false) { LG.keep('seat-' + code, null); token = null; dead = true; welcome(i); } else setTimeout(listen, Math.min(4000, 700 * tries)); }, function (e) { if (e.code === 'gone') { LG.keep('seat-' + code, null); dead = true; off.hidden = true; clean0(); sorry(e); } else setTimeout(listen, 1500); }); }
     }
+    // back from another app or a locked screen: do not wait for an old question that may never be answered
+    var awake = function () { if (document.visibilityState === 'visible' && es && !es.shut && Date.now() - es.at > 5000) listen(); }; document.addEventListener('visibilitychange', awake);
     var clean0 = function () { closeEnd(); if (tb) { tb.end(); tb = null; } };
     function show() { if (v.status === 'lobby') return lobby(); if (v.round !== round) { round = v.round; clean0(); shown = 0; (v.game === 'cards' ? table : board)(); } if (v.game === 'cards') cardsNow(); else chessNow(); }
     // the room: barcode, players, prize
