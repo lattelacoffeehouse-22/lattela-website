@@ -27,32 +27,38 @@
   var clean = function () { closeEnd(); if (cur && cur.end) cur.end(); cur = null; }, peri = function () { return LG.face(); }, myName = function () { var n = LG.keep('name') || t('you'); return n.charAt(0).toUpperCase() + n.slice(1); };
 
   // ----- against Peri: cards -----
+  // the computer players think in the background (peri-ai.js). What they learn about the person stays on this phone
+  var thinker = function () { return new Worker('/games/peri-ai.js'); }, recall = function (k, none) { try { return JSON.parse(LG.keep(k)) || none; } catch (e) { return none; } };
   function cardsAI(level) {
-    clean(); set('cards'); var C = window.LCards, names = [myName(), LG.lang() === 'en' ? 'Peri' : LG.lang() === 'ckb' ? 'پەری' : 'بيري', 'Mocha', 'Latte'].map(function (n, i) { return i > 1 && LG.lang() !== 'en' ? { ckb: ['مۆکا', 'لاتێ'], ar: ['موكا', 'لاتيه'] }[LG.lang()][i - 2] : n; }), s = C.start(names), timers = [], end = false, later = function (f, ms) { timers.push(setTimeout(function () { if (!end) f(); }, ms)); };
+    clean(); set('cards'); var C = window.LCards, B = window.LCardsBrain, w = thinker(), asked = -1, plan = null, due = false, mem = recall('peri-cards', { lies: 0, truths: 0, asked: 0, doubts: 0 }), names = [myName(), LG.lang() === 'en' ? 'Peri' : LG.lang() === 'ckb' ? 'پەری' : 'بيري', 'Mocha', 'Latte'].map(function (n, i) { return i > 1 && LG.lang() !== 'en' ? { ckb: ['مۆکا', 'لاتێ'], ar: ['موكا', 'لاتيه'] }[LG.lang()][i - 2] : n; }), s = C.start(names), timers = [], end = false, later = function (f, ms) { timers.push(setTimeout(function () { if (!end) f(); }, ms)); };
     var pic = function (u) { return h('span.ph', { style: 'background-image:url(' + u + ')' }); };
-    var tb = LG.Table(stage, { act: function (a) { var e = C.act(s, 0, a); if (e) throw new Error(e); out(); }, face: function (i) { return i === 1 ? peri() : pic(i === 2 ? '/xmas/shake-chocolate.webp' : '/xmas/cat-hot-coffee.webp'); }, after: next }), speed = [1000, 850, 700][level];
+    var tb = LG.Table(stage, { act: function (a) { var four = s.step === 'four' && !s.turn, e = C.act(s, 0, a); if (e) throw new Error(e); if (four) learn({ asked: 1, doubts: a.t === 'doubt' ? 1 : 0 }); out(); }, face: function (i) { return i === 1 ? peri() : pic(i === 2 ? '/xmas/shake-chocolate.webp' : '/xmas/cat-hot-coffee.webp'); }, after: next }), speed = [1000, 850, 700][level];
     function out() { tb.show(C.view(s, 0)); }
+    function learn(o) { Object.keys(o).forEach(function (k) { mem[k] += o[k]; }); if (mem.asked > 30 || mem.lies + mem.truths > 20) Object.keys(mem).forEach(function (k) { mem[k] /= 2; }); LG.keep('peri-cards', JSON.stringify(mem)); } // how often this person bluffs with a +4 and doubts one
+    w.onmessage = function (e) { if (end || e.data.id !== s.n) return; plan = e.data.move; if (due) turn(); };
+    function plans() { if (asked === s.n) return; asked = s.n; plan = null; due = false; w.postMessage({ id: s.n, view: B.sees(s, s.turn), level: level, mem: mem }); }
     function next() { // when the table is still: the next computer move
       if (end || tb.busy) return; timers.forEach(clearTimeout); timers = []; if (s.winner >= 0) return over();
-      if (s.risk >= 0) { var r = s.risk; [1, 2, 3].forEach(function (i) { if (i !== r && Math.random() < C.sees[level] / (r ? 2.4 : 1.7)) later(function () { if (s.risk === r && !C.act(s, i, { t: 'catch', seat: r })) out(); }, 1500 + Math.random() * 1300); }); }
-      if (s.turn) later(turn, (s.risk === 0 ? 2300 : speed) + Math.random() * 500);
+      if (s.risk >= 0) { var r = s.risk; [1, 2, 3].forEach(function (i) { if (i !== r && Math.random() < B.notices[level] / (r ? 2.4 : 1.7)) later(function () { if (s.risk === r && !C.act(s, i, { t: 'catch', seat: r })) out(); }, 1500 + Math.random() * 1300); }); }
+      if (s.turn) plans(); if (s.turn) later(turn, (s.risk === 0 ? 2300 : speed) + Math.random() * 500);
     }
-    function turn() { var i = s.turn, a = C.think(s, i, level); if (!i || s.winner >= 0) return; if (a.t === 'play' && s.seats[i].hand.length === 2 && !s.seats[i].safe && Math.random() > C.forgets[level]) { C.act(s, i, { t: 'say' }); return out(); } C.act(s, i, a); out(); }
+    function turn() { var i = s.turn, a = asked === s.n ? plan : null; if (!i || s.winner >= 0) return; if (!a) { due = true; later(function () { if (due && !plan) { plan = B.move(B.sees(s, s.turn), 1); turn(); } }, 2500); return; } due = false; plan = null; if (a.t === 'play' && s.seats[i].hand.length === 2 && !s.seats[i].safe && Math.random() >= B.forgets[level]) { C.act(s, i, { t: 'say' }); return out(); } C.act(s, i, a); s.ev.forEach(function (e) { if (e.t === 'doubt' && !e.on) learn(e.bluff ? { lies: 1 } : { truths: 1 }); }); out(); }
     function over() {
       var w = s.winner, all = s.match >= 0, v = C.view(s, 0); end = all; setTimeout(function () { if (cur !== me) return; // the points first, then the next round or the end of the match
         finish({ mid: !all, win: w === 0, head: all ? (w === 0 ? t('win') : t('lose', names[w])) : w === 0 ? t('roundY') : t('roundW', names[w]), extra: LG.scores(v), again: function () { if (all) return cardsAI(level); closeEnd(); C.deal(s); out(); } }); }, 700);
     }
-    var me = cur = { draw: tb.draw, end: function () { end = true; timers.forEach(clearTimeout); tb.end(); } }; window.LG_TEST = { s: s, tb: tb }; out();
+    var me = cur = { draw: tb.draw, end: function () { end = true; timers.forEach(clearTimeout); w.terminate(); tb.end(); } }; window.LG_TEST = { s: s, tb: tb }; out();
   }
 
   // ----- against Peri: chess -----
   function chessAI(level, side) {
-    clean(); set('chess'); side = side || 1; var w = new Worker('/games/chess-ai.js'), n = 0, end = false, moves = [], you = myName(), P = LG.lang() === 'en' ? 'Peri' : LG.lang() === 'ckb' ? 'پەری' : 'بيري', names = {}, faces = {}; names[side] = you; names[-side] = P; faces[-side] = peri();
+    clean(); set('chess'); side = side || 1; var w = thinker(), n = 0, past = recall('peri-chess', []), end = false, moves = [], you = myName(), P = LG.lang() === 'en' ? 'Peri' : LG.lang() === 'ckb' ? 'پەری' : 'بيري', names = {}, faces = {}; names[side] = you; names[-side] = P; faces[-side] = peri();
     var b = LG.Board(stage, { side: side, names: names, faces: faces, move: function (u) { moves.push(u); after(); } }), g = b.game;
     b.acts.append(h('button.mini', { onclick: function () { if (!end) ask('resignQ', function () { over({ by: 'resign', win: -side }); }); } }, '@resign'));
-    function think() { b.hold(); var id = ++n, t0 = Date.now(); w.onmessage = function (e) { if (end || e.data.id !== n) return; setTimeout(function () { if (end || id !== n) return; moves.push(e.data.move); b.play(e.data.move); after(); }, Math.max(0, 650 - (Date.now() - t0))); }; w.postMessage({ id: id, moves: moves, level: level }); }
+    function think() { b.hold(); var id = ++n, t0 = Date.now(); w.onmessage = function (e) { if (end || e.data.id !== n) return; setTimeout(function () { if (end || id !== n) return; moves.push(e.data.move); b.play(e.data.move); after(); }, Math.max(0, 650 - (Date.now() - t0))); }; w.postMessage({ id: id, moves: moves, level: level, past: past }); }
     function after() { var o = g.over(); if (o) return over(o); if (g.side !== side) think(); else b.free(); }
-    function over(o) { end = true; b.over(); setTimeout(function () { if (cur === me) finish({ win: o.win === side, head: o.win ? (o.win === side ? t('win') : t('lose', P)) : t('draw'), text: o.by === 'resign' ? t('resigned', you) : t(o.by), again: function () { chessAI(level, -side); } }); }, 800); }
+    function over(o) { end = true; b.over(); if (level && moves.length > 9) { past.push({ m: moves.slice(0, 40).join(' '), r: o.win ? (o.win === side ? -1 : 1) : 0 }); LG.keep('peri-chess', JSON.stringify(past.slice(-60))); } // she does not lose the same way twice
+      setTimeout(function () { if (cur === me) finish({ win: o.win === side, head: o.win ? (o.win === side ? t('win') : t('lose', P)) : t('draw'), text: o.by === 'resign' ? t('resigned', you) : t(o.by), again: function () { chessAI(level, -side); } }); }, 800); }
     var me = cur = { draw: b.draw, end: function () { end = true; w.terminate(); b.end(); } }; window.LG_TEST = { g: g, b: b, moves: moves }; after();
   }
 

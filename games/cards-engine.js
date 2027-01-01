@@ -1,4 +1,4 @@
-/* Last Sip, the Lattela card game: rules and computer players. Used by the page (games against Peri)
+/* Last Sip, the Lattela card game: the rules. The computer players are in cards-brain.js. Used by the page (games against Peri)
    and by the server (friend games, where every move is checked and nobody can see another hand).
 
    A match is several rounds. The winner of a round gets points for the cards left in the other hands,
@@ -119,33 +119,5 @@
       can: mine && (s.step === 'play' || s.step === 'drawn') ? me.hand.filter(function (c) { return (s.step !== 'drawn' || c.id === s.drawn) && fits(s, c); }).map(function (c) { return c.id; }) : [],
       ev: s.ev.map(function (e) { return e.cards ? { t: e.t, seat: e.seat, hit: e.hit, k: e.cards.length, cards: e.seat === seat ? e.cards : undefined } : e.t === 'doubt' ? { t: e.t, seat: e.seat, on: e.on, bluff: e.bluff, was: e.was, hand: e.seat === seat ? e.hand : undefined } : e; }) };
   }
-  // ----- computer players: level 0 easy, 1 medium, 2 hard. They only use what a player at the table can see -----
-  function bestColor(hand, lacks) { var n = {}; COLORS.forEach(function (c) { n[c] = c === lacks ? 1.5 : 0; }); hand.forEach(function (c) { if (c.c !== 'any') n[c.c] += number(c) ? 1 : 1.4; }); return COLORS.slice().sort(function (a, b) { return n[b] - n[a]; })[0]; }
-  // Luck decides most games, so the levels differ in how careful a player is: how often it overlooks a card that fits,
-  // plays the first card that comes to mind, forgets to call, notices that somebody else forgot, or tries a bluff.
-  var misses = [.2, .07, 0], hasty = [1, .4, 0], forgets = [.5, .18, .03], sees = [.25, .55, .9], tries = [.2, .1, .12];
-  // is the +4 a bluff? The more cards that player still holds, the more likely one has the colour. Bluffs seen earlier in the match count too
-  function smells(s, level) {
-    var f = s.four, p = s.seats[f.by], has = 1 - Math.pow(.75, p.hand.length), lie = (1 + 2 * p.lies) / (6 + 2 * (p.lies + p.truths)); if (p.no === f.was) has *= .25;
-    if (!level) return Math.random() < .2; return has * lie / (has * lie + (1 - has) * .6) + (Math.random() - .5) * (level === 1 ? .4 : .1) > .45;
-  }
-  function think(s, seat, level) {
-    var hand = s.seats[seat].hand; if (s.step === 'color') return { t: 'color', color: level ? bestColor(hand) : COLORS[rand(4)] };
-    if (s.step === 'four') return { t: smells(s, level) ? 'doubt' : 'take' };
-    var can = hand.filter(function (c) { return (s.step !== 'drawn' || c.id === s.drawn) && fits(s, c) && (!bluffs(s, seat, c) || Math.random() < tries[level]); }), best, high = -1e9;
-    if (!can.length || (s.step !== 'drawn' && Math.random() < misses[level])) return { t: s.step === 'drawn' ? 'pass' : 'draw' };
-    var after = s.seats[next(s, seat)], pair = alive(s) === 2, near = after.hand.length, low = Math.min.apply(null, s.seats.filter(function (p, i) { return i !== seat && !p.out; }).map(function (p) { return p.hand.length; }));
-    var before = s.seats[next({ seats: s.seats, dir: -s.dir }, seat)].hand.length; // the player who comes next after a change of direction
-    if (Math.random() < hasty[level]) best = can[rand(can.length)];
-    else can.forEach(function (c) { // stays with the colour it holds most of, stops a player who is nearly done, keeps wild cards for the end
-      var v; if (c.c === 'any') { v = (c.v === 'four' ? -7 : -5) + (hand.length < 3 ? 6 : 0) - (bluffs(s, seat, c) ? 3 : 0); if (c.v === 'four' && near < 3) v += 9; else if (low < 3) v += 2; }
-      else {
-        v = hand.filter(function (x) { return x !== c && x.c === c.c; }).length * 1.5 + points(c) / 20; if (after.no === c.c) v += 1.5;
-        if (!number(c)) { var danger = near < 3 ? 8 : near < 5 ? 3 : 0; if (pair) v += 2 + danger; else if (c.v === 'turn') v += before > near ? danger * .7 : before < near ? -4 : 0; else v += danger; }
-      }
-      v += Math.random() * .3; if (v > high) { high = v; best = c; }
-    });
-    return { t: 'play', id: best.id, color: best.c === 'any' ? (level ? bestColor(hand, level > 1 && after.no) : COLORS[rand(4)]) : undefined };
-  }
-  return { COLORS: COLORS, HAND: HAND, GOAL: GOAL, start: start, deal: deal, act: act, view: view, fits: fits, bluffs: bluffs, points: points, think: think, leave: leave, next: next, deck: deck, rand: rand, mix: mix, forgets: forgets, sees: sees };
+  return { COLORS: COLORS, HAND: HAND, GOAL: GOAL, start: start, deal: deal, act: act, view: view, fits: fits, bluffs: bluffs, points: points, leave: leave, next: next, deck: deck, rand: rand, mix: mix };
 });

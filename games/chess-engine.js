@@ -1,5 +1,5 @@
-/* Chess rules and the computer player. Used by the page, by the worker that thinks, and by the server
-   (which checks every move of a friend game). No dependencies. */
+/* Chess rules. Used by the page and by the server (which checks every move of a friend game). No dependencies.
+   The computer player is in chess-brain.js and chess-peri.js. */
 (function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(); else root.LChess = make(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   // squares: 0x88 board, a1 = 0, h8 = 119. Pieces: 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king; black is negative
@@ -120,58 +120,6 @@
   Game.prototype.at = function (s) { return this.b[typeof s === 'string' ? sq(s) : s]; };
   Game.prototype.king = function (side) { return nm(this.k[side > 0 ? 0 : 1]); };
 
-  // ----- the computer player -----
-  var VAL = [0, 100, 320, 330, 500, 900, 0];
-  var T = { // where each piece likes to stand, seen from white, rank 8 first
-    1: [0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0],
-    2: [-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50],
-    3: [-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20],
-    4: [0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
-    5: [-20,-10,-10,-5,-5,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,5,5,5,0,-10,-5,0,5,5,5,5,0,-5,0,0,5,5,5,5,0,-5,-10,5,5,5,5,5,0,-10,-10,0,5,0,0,0,0,-10,-20,-10,-10,-5,-5,-10,-10,-20],
-    6: [-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20],
-    7: [-50,-40,-30,-20,-20,-30,-40,-50,-30,-20,-10,0,0,-10,-20,-30,-30,-10,20,30,30,20,-10,-30,-30,-10,30,40,40,30,-10,-30,-30,-10,30,40,40,30,-10,-30,-30,-10,20,30,30,20,-10,-30,-30,-30,0,0,0,0,-30,-30,-50,-30,-30,-30,-30,-30,-30,-50] };
-  Game.prototype.score = function () { // from the side to move, in hundredths of a pawn
-    var b = this.b, v = 0, s, p, a, w, i, wm = 0, bm = 0, pf = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], bi = 0;
-    for (s = 0; s < 120; s++) { if (s & 0x88) { s += 7; continue; } p = b[s]; if (!p) continue; a = p < 0 ? -p : p; w = p > 0 ? 1 : -1;
-      if (a === K) continue; i = w > 0 ? (7 - (s >> 4)) * 8 + (s & 7) : (s >> 4) * 8 + (s & 7); v += w * (VAL[a] + T[a][i]);
-      if (a === P) { var f = (s & 7) + (w > 0 ? 0 : 8); if (pf[f]++) v -= w * 12; } else { if (w > 0) wm += VAL[a]; else bm += VAL[a]; if (a === B) bi += w > 0 ? 1 : 16; } }
-    if ((bi & 15) > 1) v += 30; if (bi >> 4 > 1) v -= 30;
-    var end = wm + bm < 2700 ? 7 : 6; s = this.k[0]; v += T[end][(7 - (s >> 4)) * 8 + (s & 7)]; s = this.k[1]; v -= T[end][(s >> 4) * 8 + (s & 7)];
-    if (end === 7 && Math.abs(v) > 300) { // winning: push the other king to the edge and come closer
-      var l = v > 0 ? this.k[1] : this.k[0], g = v > 0 ? this.k[0] : this.k[1], e = Math.max(Math.abs((l & 7) - 3.5), Math.abs((l >> 4) - 3.5)) * 12 - (Math.abs((l & 7) - (g & 7)) + Math.abs((l >> 4) - (g >> 4))) * 4; v += v > 0 ? e : -e; }
-    return v * this.side;
-  };
-  function think(game, level) { // level 0 easy, 1 medium, 2 hard. Returns a move as text
-    var root = game.legal(); if (!root.length) return null; if (root.length === 1) return txt(root[0]);
-    var stop = Date.now() + [120, 450, 1500][level], max = [1, 3, 30][level], nodes = 0, out = false, tt = new Map(), kill = [], his = new Int32Array(1 << 14), MATE = 30000;
-    var rank = function (list, ply, best) { var b = game.b, sc = list.map(function (m) { if (m === best) return 1e9; var c = Math.abs(b[m >> 7 & 127]); if (c || m >> 14) return 1e7 + c * 1000 + (m >> 14) * 900 - Math.abs(b[m & 127]); var k = kill[ply]; if (k && (k[0] === m || k[1] === m)) return 9e6; return his[m & 16383]; }); return list.map(function (m, i) { return i; }).sort(function (x, y) { return sc[y] - sc[x]; }).map(function (i) { return list[i]; }); };
-    var quiet = function (al, be, ply) { if (!(++nodes & 1023) && Date.now() > stop) out = true; if (out) return 0; var st = game.score(); if (st >= be) return st; if (st > al) al = st; var l = rank(game.gen(true), ply), i, v;
-      for (i = 0; i < l.length; i++) { if (st + VAL[Math.abs(game.b[l[i] >> 7 & 127])] + (l[i] >> 14 ? 800 : 0) + 200 < al) continue; if (!game.make(l[i])) continue; v = -quiet(-be, -al, ply + 1); game.undo(); if (out) return 0; if (v > al) { al = v; if (v >= be) return v; } } return al; };
-    var path = game.keys.slice();
-    var search = function (d, al, be, ply, nul) {
-      if (!(++nodes & 1023) && Date.now() > stop) out = true; if (out) return 0;
-      var key = game.key(), i, n; if (game.half >= 100) return 0; for (n = path.length - 2, i = Math.max(0, path.length - 1 - game.half); n >= i; n--) if (path[n] === key) return 0;
-      var ch = game.inCheck(); if (ch) d++; if (d <= 0) return quiet(al, be, ply);
-      var e = tt.get(key), best = 0; if (e) { best = e.m; if (e.d >= d) { if (e.f === 0 || (e.f === 1 && e.v >= be) || (e.f === 2 && e.v <= al)) return e.v; } }
-      if (nul && !ch && d > 2 && be < MATE - 200 && game.score() >= be) { var ep = game.ep; game.side = -game.side; game.ep = -1; path.push(game.key()); var z = -search(d - 3, -be, -be + 1, ply + 1, false); path.pop(); game.side = -game.side; game.ep = ep; if (out) return 0; if (z >= be) { var big = 0; for (i = 0; i < 120 && !big; i++) if (!(i & 0x88) && game.b[i] * game.side > P && game.b[i] * game.side < K) big = 1; if (big) return z; } }
-      var l = rank(game.gen(), ply, best), a0 = al, top = -1e9, bm = 0, v, c, seen = 0;
-      for (i = 0; i < l.length; i++) { c = game.b[l[i] >> 7 & 127]; if (!game.make(l[i])) continue; path.push(game.key()); seen++;
-        if (seen > 4 && d > 2 && !c && !ch && !(l[i] >> 14)) { v = -search(d - 2, -al - 1, -al, ply + 1, true); if (v > al) v = -search(d - 1, -be, -al, ply + 1, true); }
-        else v = -search(d - 1, -be, -al, ply + 1, true);
-        path.pop(); game.undo(); if (out) return 0;
-        if (v > top) { top = v; bm = l[i]; if (v > al) { al = v; if (v >= be) { if (!c) { kill[ply] = [l[i], (kill[ply] || [])[0]]; his[l[i] & 16383] += d * d; } break; } } } }
-      if (!seen) return ch ? ply - MATE : 0;
-      if (tt.size > 4e5) tt.clear(); tt.set(key, { d: d, v: top, m: bm, f: top >= be ? 1 : top <= a0 ? 2 : 0 }); return top;
-    };
-    var order = rank(root, 0), val = {}, best = order[0], i, d, v;
-    if (level < 2) { // a friendly player: looks only a little ahead and is not always exact
-      var noise = level ? 26 : 110, got = -1e9; order.forEach(function (m) { game.make(m); path.push(game.key()); v = -search(level ? 2 : 1, -1e6, 1e6, 1, false); path.pop(); game.undo(); if (out) v = -game.score(); v += (Math.random() - .5) * 2 * noise; if (v > got) { got = v; best = m; } });
-      if (!level && Math.random() < .16) best = order[Math.floor(Math.random() * order.length)]; return txt(best);
-    }
-    for (d = 1; d <= max; d++) { var al = -1e6, b1 = 0; for (i = 0; i < order.length; i++) { game.make(order[i]); path.push(game.key()); v = -search(d - 1, -1e6, -al, 1, true); path.pop(); game.undo(); if (out) break; if (v > al) { al = v; b1 = order[i]; } }
-      if (b1) { best = b1; order = [b1].concat(order.filter(function (m) { return m !== b1; })); } if (out || Math.abs(al) > MATE - 200) break; }
-    think.depth = d; think.nodes = nodes; return txt(best);
-  }
   Game.prototype.perft = function (d) { if (!d) return 1; var g = this.gen(), n = 0; for (var i = 0; i < g.length; i++) if (this.make(g[i])) { n += this.perft(d - 1); this.undo(); } return n; };
-  return { Game: Game, think: think, START: START, square: nm };
+  return { Game: Game, START: START, square: nm };
 });
