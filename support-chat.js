@@ -203,7 +203,7 @@
   var kind = function (m) { return m.direction === 'in' ? 'me' : m.sender === 'staff' ? 'team' : m.sender === 'system' ? 'sys' : 'ai'; };
 
   // the AI's hello: above the questions, then the first message of every chat
-  function hi() { var p = el('img', 'sc-peri'); p.src = '/peri.svg'; p.alt = ''; return el('div', 'sc-m ai first last sc-hi', [p, el('div', 'sc-b', t('hi'))]); }
+  function hi() { var p = el('span', 'sc-peri', [1, 2, 3, 4, 5, 6].map(function () { return el('i'); })); p.setAttribute('aria-hidden', 'true'); return el('div', 'sc-m ai first last sc-hi', [p, el('div', 'sc-b', t('hi'))]); }
   function welcome() {
     var topic = function (ic, k, fn) { var b = el('button', 'sc-topic', [icon(ic), el('span', '', t(k)), icon('go', 'sc-flip')]); b.addEventListener('click', fn); return b; };
     var cups = el('div', 'sc-cups');
